@@ -188,6 +188,15 @@ Then open it.
 
 Please report problems or ideas in [Issues](../../issues), with the version (Settings → About) and your system. You are also welcome to find us in the beta groups.
 
+## Star History
+
+<a href="https://star-history.com/#SlashSci/slashsci&Date">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date&theme=dark">
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date">
+</picture>
+</a>
+
 ---
 
 <p align="center"><sub><a href="https://slashsci.com/en/">slashsci.com</a> · © 2026 SlashSci. All rights reserved.</sub></p>

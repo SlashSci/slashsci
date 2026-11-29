@@ -188,6 +188,15 @@ index.sqlite            可重建
 
 遇到問題或有建議，請在 [Issues](../../issues) 裡提出，並附上版本號（「設定 → 關於」）和系統資訊。也歡迎直接在內測群裡找我們。
 
+## Star 歷史
+
+<a href="https://star-history.com/#SlashSci/slashsci&Date">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date&theme=dark">
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date">
+</picture>
+</a>
+
 ---
 
 <p align="center"><sub><a href="https://slashsci.com/zh-hant/">slashsci.com</a> · © 2026 SlashSci. All rights reserved.</sub></p>
