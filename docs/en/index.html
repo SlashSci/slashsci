@@ -557,7 +557,11 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .aperson .tags{margin:10px 0 18px;font:13px/1.6 var(--mono);color:var(--accent)}
 .aperson p{font-size:15.5px;line-height:1.8;color:var(--ink2);max-width:680px}
 .aperson p+p{margin-top:12px}
-.aperson .tags+p{margin-top:0}
+.aperson .asoc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.aperson .asoc a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line2);color:var(--ink2);text-decoration:none;font-size:13px;transition:color .15s,border-color .15s}
+.aperson .asoc a:hover{color:var(--ink);border-color:var(--ink)}
+.aperson .asoc svg{width:15px;height:15px;flex:none}
+.aperson .asoc+p{margin-top:0}
 .acontact{font-size:16px;color:var(--ink2)}
 .alinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .pabout{display:block;margin:4px 0 0;padding:10px 12px 8px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);text-decoration:none}
@@ -624,7 +628,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="pi"><span class="dot"></span><b>Bot</b><i>In development</i><p>Personal research assistant and task automation</p></div>
       <a class="pabout" href="/en/about/">About SlashSci →</a>
     </div></div>
-  <nav class="nav"><a href="#faces">Features</a><a href="#demo">Demo</a><a href="#download">Download</a><a href="#community">Beta</a><a href="/en/releases/">What's new</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Apply</a>
+  <nav class="nav"><a href="#faces">Features</a><a href="#demo">Demo</a><a href="#download">Download</a><a href="#community">Beta</a><a href="/en/releases/">What's new</a><a href="/en/about/">About</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">Apply</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a hreflang="zh-Hans" data-lang="zh" href="../">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="../zh-hant/">繁體中文</a><a class="on" hreflang="en" data-lang="en" href="../en/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
