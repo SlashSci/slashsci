@@ -57,6 +57,7 @@ header .wrap{display:flex;align-items:center;height:64px}
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav a,.ptrig{font:inherit;font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 12px;background:none;border:0;cursor:pointer;transition:color .15s}
 .nav a:hover,.ptrig:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink)}
 /* the beta application: the one filled button in the header, on every screen size */
 .nav a.napply{display:inline-flex;align-items:center;height:34px;margin:0 8px 0 10px;padding:0 14px;background:var(--accent);color:var(--paper);font-size:13.5px;font-weight:500;transition:background-color .15s}
 .nav a.napply:hover{color:var(--paper);background:color-mix(in srgb,var(--accent) 85%,var(--ink))}
@@ -533,6 +534,39 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   body>footer a{margin:0 20px 0 0;min-height:44px}
   .totop{right:16px;bottom:16px}
 }
+/* about page */
+.about{padding:140px 0 100px}
+.about h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
+.about .sub{font:400 20px/1.6 var(--serif);color:var(--ink);max-width:720px}
+.about .ak{margin:72px 0 24px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.aprin{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.aprin>div{padding:28px 28px 0 0}
+.aprin>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.aprin span{font:12px/1 var(--mono);color:var(--ink3)}
+.aprin h3{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.aprin p{margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.aprod{border-top:1px solid var(--line)}
+.aprod>div{display:grid;grid-template-columns:120px auto 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.aprod b{font:600 22px/1 var(--sans);letter-spacing:-.02em}
+.aprod i{font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+.aprod .on i{border-color:var(--accent);color:var(--accent)}
+.aprod p{font-size:15px;color:var(--ink2)}
+.aperson{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;padding:32px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
+.aperson img{display:block;width:200px;height:200px}
+.aperson h3{font:600 28px/1.1 var(--sans);letter-spacing:-.02em}
+.aperson .tags{margin:10px 0 18px;font:13px/1.6 var(--mono);color:var(--accent)}
+.aperson p{font-size:15.5px;line-height:1.8;color:var(--ink2);max-width:680px}
+.aperson p+p{margin-top:12px}
+.aperson .tags+p{margin-top:0}
+.acontact{font-size:16px;color:var(--ink2)}
+.alinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pabout{display:block;margin:4px 0 0;padding:10px 12px 8px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);text-decoration:none}
+.pabout:hover{color:var(--ink)}
+@media (max-width:760px){.about{padding:96px 0 64px}.about .sub{font-size:18px}.about .ak{margin:52px 0 18px}
+  .aprin{grid-template-columns:1fr}.aprin>div,.aprin>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .aprod>div{grid-template-columns:auto 1fr;gap:6px 12px}.aprod i{justify-self:start}.aprod p{grid-column:1/-1}
+  .aperson{grid-template-columns:1fr;gap:20px;padding:22px 20px}.aperson img{width:120px;height:120px}
+  .alinks .btn{flex:1 1 100%;justify-content:center}}
 /* release page */
 .rall{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .15s}
 .rall:hover{border-color:var(--accent)}
@@ -588,13 +622,14 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="pi on"><span class="dot"></span><b>Library</b><i>内测中</i><p>文献管理与沉浸式阅读</p></div>
       <div class="pi"><span class="dot"></span><b>Studio</b><i>开发中</i><p>科研构思与可视化工作流编排</p></div>
       <div class="pi"><span class="dot"></span><b>Bot</b><i>开发中</i><p>个人科研助手与任务自动化</p></div>
+      <a class="pabout" href="/about/">关于斜杠科研 →</a>
     </div></div>
-  <nav class="nav"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#trust">数据</a><a href="/#download">下载</a><a href="/#community">内测</a><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">反馈</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测</a>
+  <nav class="nav"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">内测</a><a href="/releases/" aria-current="page">最新进展</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="语言 / Language" title="语言 / Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a class="on" hreflang="zh-Hans" data-lang="zh" href="/releases/">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="/zh-hant/releases/">繁體中文</a><a hreflang="en" data-lang="en" href="/en/releases/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="切换日间 / 夜间" title="切换日间 / 夜间"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
-      <div class="msheet"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#trust">数据</a><a href="/#download">下载</a><a href="/#community">内测</a><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">反馈<small>GitHub ↗</small></a>
+      <div class="msheet"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">内测</a><a href="/releases/">最新进展</a><a href="/about/">关于</a>
         <div class="ph">斜杠科研系列</div><div class="mp on"><b>Library</b><i>内测中</i></div><div class="mp"><b>Studio</b><i>开发中</i></div><div class="mp"><b>Bot</b><i>开发中</i></div></div></div></nav>
 </div></header>
 
@@ -603,34 +638,39 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <div class="label"><b>/</b> 版本记录</div>
   <h1>版本记录</h1>
   <p class="sub">SlashSci Library 的每一个版本：更新了什么，以及对应的安装包。</p>
-  <div class="rlatest"><span class="k">/ 最新版本 · <em>v0.1.3</em> · 2026-11-28</span>
-    <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-arm64.dmg">macOS<small>Apple 芯片 · macOS 13 及以上 · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-x64.exe">Windows<small>64 位 · Windows 10 / 11 · 151 MB</small></a></div>
+  <div class="rlatest"><span class="k">/ 最新版本 · <em>v0.1.4</em> · 2026-11-29</span>
+    <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<small>Apple 芯片 · macOS 13 及以上 · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<small>64 位 · Windows 10 / 11 · 151 MB</small></a></div>
     <p>正在进行阿尔法内测，填写简短问卷即可申请内测码： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测 →</a><br>安装步骤和第一次打开时的系统提示，见 <a href="/#download">下载与安装 →</a> Intel 芯片的 Mac 暂不支持。<br>安装包存放在 GitHub，国内下载较慢时，可以在内测群里获取。</p></div>
   <div class="rlist">
+    <article class="ritem" id="v0.1.4">
+      <div class="rmeta"><b>0.1.4</b><time datetime="2026-11-29T15:25:58Z">2026-11-29</time><i>最新</i></div>
+      <div class="rbody"><p class="rlead">SlashSci Library 0.1.4 内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。这一版新增了「智能分类」，修复了对照原文 PDF 时正文被挤窄的问题，标签页也更好用了。</p><div class="rchg"><h4>新增</h4><ul><li><b>智能分类</b>：在文献库左栏「分类」下方。保存一组条件，符合条件的文献会自动归进来；加星、改阅读状态、导入新文献后，内容会自动更新。<ul><li>可用的条件：关键词（标题、作者、摘要）、年份、阅读状态、重点、标签、期刊名称、中科院分区、JCR 分区、所在分类（含子分类）、加入时间。</li><li>可以选「全部条件」或「任一条件」，编辑时会实时显示符合条件的篇数。</li><li>在「重点」「未读」、某个标签或分类下，或者搜索之后，点列表底部的「存为智能分类」，就能把当前的筛选直接存下来。</li><li>双击或按 F2 编辑条件；右键可以批量操作其中的文献，或删除这个智能分类（只删条件，不删文献）。</li></ul></li></ul><h4>修复</h4><ul><li>打开「对照原文 PDF」后，左侧正文会被挤成很窄的一条，几乎一词一行。现在正文始终保持可读的宽度：先缩小右侧留给沉浸翻译卡片的空白，空间还不够时，页边的批注栏会自动收起（批注仍可在右侧栏「批注」里查看）。</li></ul><h4>改动</h4><ul><li><b>标签页</b>：打开的文献多了也不再换行。标签缩到最小宽度后可以横向滚动（触控板左右滑，或用鼠标滚轮），当前文献的标签会自动滚到可见处。标签放不下时，标签栏右端会出现「数字 ⌄」按钮，列出全部打开的文献，可以从这里切换或关闭。鼠标悬停在标签上会显示完整标题。</li><li>内测码的绑定页和提示文字更新了措辞。</li></ul></div>
+        <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<span>SlashSci-0.1.4-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<span>SlashSci-0.1.4-x64.exe</span><small>151 MB</small></a></div></div>
+    </article>
     <article class="ritem" id="v0.1.3">
-      <div class="rmeta"><b>0.1.3</b><time datetime="2026-11-28T14:58:32Z">2026-11-28</time><i>最新</i></div>
+      <div class="rmeta"><b>0.1.3</b><time datetime="2026-11-28T14:58:32Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.3 内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。从这一版起，内测期间需要绑定内测码才能使用。</p><div class="rchg"><h4>改动</h4><ul><li><b>内测期间需要绑定内测码才能使用</b>：第一次打开软件会显示绑定页。填写收到内测码的邮箱，粘贴以 <code>SLASHSCI-</code> 开头的内测码，点「绑定」即可进入。<ul><li>只需绑定一次。绑定在本机完成，不需要联网。</li><li>内测码只对对应的邮箱有效。</li></ul></li><li>在「设置 → 关于 → 内测资格」解除绑定后，会回到绑定页。</li></ul><h4>新增</h4><ul><li>绑定页下方有「还没有内测码？3分钟申请内测」，点一下直接打开申请问卷。通过审核后，内测码会发到你申请时填写的邮箱。</li><li>「设置 → 关于 → 内测资格」里会显示你的成员编号和内测码的发放日期。</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-arm64.dmg">macOS<span>SlashSci-0.1.3-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-x64.exe">Windows<span>SlashSci-0.1.3-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
     <article class="ritem" id="v0.1.2">
       <div class="rmeta"><b>0.1.2</b><time datetime="2026-11-28T13:47:26Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.2 内测版。这一版加入了阿尔法内测资格。</p><div class="rchg"><h4>新增</h4><ul><li><b>内测资格</b>：在「设置 → 关于」填入邮箱和内测码即可绑定，本机验证，不联网。成员信息只存在本机，不进备份。</li><li><b>反馈</b>：发送反馈时可附带内测成员编号。</li></ul></div>
-        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.3">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
     </article>
     <article class="ritem" id="v0.1.1">
       <div class="rmeta"><b>0.1.1</b><time datetime="2026-11-27T21:18:42Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.1 内测版。这一版修复了 Mac 上「已损坏，无法打开」的问题，并新增了「反馈」。</p><div class="rchg"><h4>新增</h4><ul><li><b>反馈</b>：左侧栏新增「反馈」按钮。黄色三角报错气泡和界面崩溃卡片里也有「反馈」，会自动带上当时的报错。</li></ul><h4>修复</h4><ul><li>Mac 下载后提示「SlashSci.app 已损坏，无法打开」的问题已修复。</li><li>桌面版演示笔记时，右侧大纲顶部的按钮点不动；图片查看器、对话框和右键菜单的顶部也有同样的问题。现已修复。</li></ul><h4>改动</h4><ul><li>演示时的浮动大纲：点击标题跳转后，鼠标移开约半秒才收起。</li></ul></div>
-        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.3">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
     </article>
     <article class="ritem" id="v0.1.0">
       <div class="rmeta"><b>0.1.0</b><time datetime="2026-11-25T15:09:56Z">2026-11-25</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 首个内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。</p>
-        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.3">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
     </article>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜杠科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>问题反馈</a><a href="/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本记录</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
+<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜杠科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>问题反馈</a><a href="/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本记录</a><a href="/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>关于</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
 <button type="button" class="totop" id="totop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="cdot" id="cdot" aria-hidden="true"></div>
 
