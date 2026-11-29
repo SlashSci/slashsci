@@ -24,11 +24,11 @@
 <a href="https://slashsci.com/zh-hant/#demo"><b>線上試用</b></a> ·
 <a href="#下載與安裝"><b>下載</b></a> ·
 <a href="#內測社群"><b>內測社群</b></a> ·
-<a href="../../issues"><b>問題反饋</b></a>
+<a href="../../issues"><b>問題回饋</b></a>
 </p>
 
 > [!NOTE]
-> **阿爾法內測 · 歡迎申請**：SlashSci Library 正在進行小範圍阿爾法內測，macOS（Apple 晶片）與 Windows（64 位）安裝包均可直接下載。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，稽核通過後會發到你的郵箱，在軟體裡繫結後就能開始使用。
+> **阿爾法內測 · 歡迎申請**：SlashSci Library 正在進行小範圍阿爾法內測，macOS（Apple 晶片）與 Windows（64 位）安裝包均可直接下載。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，審核通過後會發到你的信箱，在軟體裡綁定後就能開始使用。
 
 ## 核心能力
 
@@ -69,7 +69,7 @@
 <p>資料留在本地，檢索盡在指尖。</p>
 <ul>
 <li><b>多源收錄</b>：DOI、arXiv、PMCID 或網址一步匯入；PDF 優先聯網匹配結構化全文；瀏覽器外掛支援需登入的頁面</li>
-<li><b>期刊指標與智慧分類</b>：中科院分割槽、JCR、影響因子與被引次數一覽；AI 按學科自動歸類，中英文全文檢索與查重</li>
+<li><b>期刊指標與智慧分類</b>：中科院分區、JCR、影響因子與被引次數一覽；AI 按學科自動歸類，中英文全文檢索與查重</li>
 <li><b>本地優先，為 Agent 而生</b>：全庫以開放格式存於本機，一鍵匯出遷移；內建 MCP 服務，Claude Code 等 Agent 可直接檢索</li>
 </ul>
 </td>
@@ -110,14 +110,14 @@ index.sqlite            可重建
 | **macOS** | Apple 晶片 · macOS 13 及以上 | 內測中 · [下載最新版](../../releases/latest) |
 | **Windows** | 64 位 · Windows 10 及以上 | 內測中 · [下載最新版](../../releases/latest) |
 
-安裝包可以直接在 [Releases](../../releases/latest) 下載。[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，稽核通過後會發到你的郵箱，在軟體裡繫結後就能開始使用。
+安裝包可以直接在 [Releases](../../releases/latest) 下載。[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，審核通過後會發到你的信箱，在軟體裡綁定後就能開始使用。
 
 **安裝說明（內測版）**
 
 1. **macOS**：下載 `SlashSci-<版本>-arm64.dmg`，開啟後把 SlashSci 拖進「應用程式」。
 2. **Windows**：下載 `SlashSci-<版本>-x64.exe`，雙擊安裝。
 3. 第一次開啟時如果被系統攔截，見下方說明。
-4. 第一次開啟時，填入收到內測碼的郵箱和內測碼，點「繫結」。
+4. 第一次開啟時，填入收到內測碼的信箱和內測碼，點「綁定」。
 5. 新版本釋出後，應用左側會出現「新版本」按鈕，點一下即可下載。
 
 <details>
@@ -126,7 +126,7 @@ index.sqlite            可重建
 內測版尚未簽名，這是系統對未簽名應用的預設提示，只需操作一次。
 
 - **macOS**（提示「無法驗證開發者」）：到「系統設定 → 隱私與安全性」，在頁面下方點「仍要開啟」。
-- **macOS**（提示「已損壞，無法開啟」或「應該推出磁碟映像」）：這是下載時系統加上的隔離標記，檔案本身沒有損壞。先把 SlashSci 拖進「應用程式」，再開啟「終端」執行下面這行，然後重新開啟：
+- **macOS**（提示「已損壞，無法開啟」或「應該推出磁碟映像」）：這是下載時系統加上的隔離標記，檔案本身沒有損壞。先把 SlashSci 拖進「應用程式」，再開啟「終端機」執行下面這行，然後重新開啟：
 
   ```
   xattr -cr /Applications/SlashSci.app
@@ -137,7 +137,7 @@ index.sqlite            可重建
 
 ### 讓 AI 助手幫你安裝
 
-不想自己開終端？把下面這段複製給能在電腦上執行命令的 AI 助手（如 WorkBuddy、Codex、Claude Code），讓它幫你裝好。
+不想自己開終端機？把下面這段複製給能在電腦上執行命令的 AI 助手（如 WorkBuddy、Codex、Claude Code），讓它幫你裝好。
 
 ```text
 幫我安裝 SlashSci Library（https://github.com/SlashSci/slashsci）。
@@ -151,14 +151,14 @@ index.sqlite            可重建
 
 ## 內測社群
 
-**加入內測，一起打磨 Library**。第一時間獲取新版本，直接向開發者反饋問題與建議。
+**加入內測，一起打磨 Library**。第一時間獲取新版本，直接向開發者回饋問題與建議。
 
 <table>
 <tr>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
-<sub>掃碼或通過連結加入 Discord 社群</sub><br>
+<sub>掃碼或透過連結加入 Discord 社群</sub><br>
 <a href="https://discord.com/invite/ewNMAHvWsp">加入 Discord →</a>
 </td>
 <td align="center" width="33%">
@@ -170,7 +170,7 @@ index.sqlite            可重建
 <td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="小紅書"><br>
 <b>小紅書</b><br>
-<sub>掃碼或通過連結加入小紅書群</sub><br>
+<sub>掃碼或透過連結加入小紅書群</sub><br>
 <a href="http://xhslink.com/m/MAL0EEu5FS">加入小紅書群 →</a>
 </td>
 </tr>
@@ -184,7 +184,7 @@ index.sqlite            可重建
 | **Studio** | 開發中 | 科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。 |
 | **Bot** | 開發中 | 個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。 |
 
-## 問題反饋
+## 問題回饋
 
 遇到問題或有建議，請在 [Issues](../../issues) 裡提出，並附上版本號（「設定 → 關於」）和系統資訊。也歡迎直接在內測群裡找我們。
 
