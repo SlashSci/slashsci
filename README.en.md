@@ -23,7 +23,7 @@ Block-level · Immersive · Local-first · Agent-ready</p>
 <a href="https://slashsci.com/en/"><b>Website</b></a> ·
 <a href="https://slashsci.com/en/#demo"><b>Try it online</b></a> ·
 <a href="#download-and-install"><b>Download</b></a> ·
-<a href="#beta-community"><b>Beta community</b></a> ·
+<a href="#community"><b>Community</b></a> ·
 <a href="../../issues"><b>Feedback</b></a>
 </p>
 
@@ -149,7 +149,7 @@ Then open it.
 > [!TIP]
 > Your library lives in the `SlashSci-Library` folder on your computer. Back it up now and then with Settings → Library → Export the whole library.
 
-## Beta community
+## Community
 
 **Join the beta and help shape Library**. Get new builds first and talk to the developer directly about problems and ideas.
 

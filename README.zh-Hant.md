@@ -23,7 +23,7 @@
 <a href="https://slashsci.com/zh-hant/"><b>官網</b></a> ·
 <a href="https://slashsci.com/zh-hant/#demo"><b>線上試用</b></a> ·
 <a href="#下載與安裝"><b>下載</b></a> ·
-<a href="#內測社群"><b>內測社群</b></a> ·
+<a href="#交流社群"><b>交流社群</b></a> ·
 <a href="../../issues"><b>問題回饋</b></a>
 </p>
 
@@ -149,7 +149,7 @@ index.sqlite            可重建
 > [!TIP]
 > 你的文獻儲存在本機的 `SlashSci-Library` 資料夾裡。建議隔一段時間在「設定 → 文獻庫 → 匯出整個文獻庫」備份一次。
 
-## 內測社群
+## 交流社群
 
 **加入內測，一起打磨 Library**。第一時間獲取新版本，直接向開發者回饋問題與建議。
 
