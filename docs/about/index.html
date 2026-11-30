@@ -6,6 +6,7 @@
 <title>关于 — SlashSci</title>
 <meta name="description" content="关于斜杠科研（SlashSci）：一个独立开发的科研工具系列，以及做它的人。">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/about/">
 <link rel="alternate" hreflang="zh-Hant" href="https://slashsci.com/zh-hant/about/">
 <link rel="alternate" hreflang="en" href="https://slashsci.com/en/about/">
@@ -30,7 +31,9 @@
 html[data-mode=dark]{--paper:#0b1a1d;--panel:#10242a;--line:#1e3940;--line2:#2f5059;--ink:#e4f2ef;--ink2:#a7c2c0;--ink3:#7896a0;--accent:#8ec5cf;--accent-soft:#173840;
 --deep:#e3f2ee;--deep-ink:#042f2e;--deep-ink2:#2f5552;--deep-ink3:#4d6e77;--deep-line:#a9c6c3;--deep-acc:#2d5a67;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background:var(--paper);overscroll-behavior-y:none}
+/* the page base is the colour the paper turns once the background drawing is over it (--chrome), so nothing changes
+   colour when the drawing arrives (the bare --paper mint flashed on a slow load) */
+html{-webkit-text-size-adjust:100%;background:var(--chrome);overscroll-behavior-y:none}
 body{overscroll-behavior-y:none}
 body{font:16px/1.7 var(--sans);color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
