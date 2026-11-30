@@ -550,7 +550,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .aprod b{font:600 22px/1 var(--sans);letter-spacing:-.02em}
 .aprod i{font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
 .aprod .on i{border-color:var(--accent);color:var(--accent)}
-.aprod p{font-size:15px;color:var(--ink2)}
+.aprod p{font-size:15px;line-height:1.7;color:var(--ink2);max-width:760px}
+.aprod .atags{display:flex;flex-wrap:wrap;gap:6px}
+.aprod .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.aprod .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
 .aperson{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;padding:32px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .aperson img{display:block;width:200px;height:200px}
 .aperson h3{font:600 28px/1.1 var(--sans);letter-spacing:-.02em}
@@ -645,7 +648,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h2 class="ak">/ Principles</h2>
   <div class="aprin"><div><span>01</span><h3>Local-first</h3><p>Your papers, notes and annotations stay on your own computer, in open formats you can take anywhere.</p></div><div><span>02</span><h3>Smoothness first</h3><p>A good tool makes you forget it is there. Any change that would make the app slower or heavier is left out.</p></div><div><span>03</span><h3>Built for the AI era</h3><p>Papers are structured data that people and AI read alike; a built-in MCP server lets agents work with your library directly.</p></div></div>
   <h2 class="ak">/ The SlashSci series</h2>
-  <div class="aprod"><div class="on"><b>Library</b><i>In beta</i><p>Literature management and immersive reading: import, read, translate, annotate, collect, search.</p></div><div><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design.</p></div><div><b>Bot</b><i>In development</i><p>A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library.</p></div></div>
+  <div class="aprod"><div class="on"><b>Library</b><i>In beta</i><p>A literature reading and management tool for researchers in the AI era. Built on structured paper content, it offers sentence-by-sentence translation and explanation, floating anchored notes, a writing corpus, note presentation and more.</p></div><div><b>Studio</b><i>In development</i><p class="atags"><span>Research ideation</span><span>Visual workflows</span><span>Hypothesis reasoning</span><span>Experiment design</span><span>…</span></p></div><div><b>Bot</b><i>In development</i><p class="atags"><span>Personal research assistant</span><span>Experiment reminders</span><span>Literature tracking</span><span>Task automation</span><span>…</span></p></div></div>
   <h2 class="ak">/ The person behind it</h2>
   <div class="aperson">
     <img src="/img/about/yibo.webp?v=37de90af" alt="义博Bioinfo" width="480" height="480" loading="lazy" decoding="async">

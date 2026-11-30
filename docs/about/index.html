@@ -550,7 +550,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .aprod b{font:600 22px/1 var(--sans);letter-spacing:-.02em}
 .aprod i{font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
 .aprod .on i{border-color:var(--accent);color:var(--accent)}
-.aprod p{font-size:15px;color:var(--ink2)}
+.aprod p{font-size:15px;line-height:1.7;color:var(--ink2);max-width:760px}
+.aprod .atags{display:flex;flex-wrap:wrap;gap:6px}
+.aprod .atags span{padding:2px 10px;border:1px solid var(--line);background:var(--card3);font-size:13.5px;color:var(--ink2)}
+.aprod .atags span:last-child{border-color:transparent;background:none;padding:2px 4px;color:var(--ink3)}
 .aperson{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;padding:32px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .aperson img{display:block;width:200px;height:200px}
 .aperson h3{font:600 28px/1.1 var(--sans);letter-spacing:-.02em}
@@ -645,7 +648,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h2 class="ak">/ 几条原则</h2>
   <div class="aprin"><div><span>01</span><h3>本地优先</h3><p>文献、批注和笔记都存在你自己的电脑上，以开放格式保存，随时可以带走。</p></div><div><span>02</span><h3>流畅第一</h3><p>好用的工具让人忘记它的存在。会让软件变慢、变重的改动，宁可不做。</p></div><div><span>03</span><h3>为 AI 时代设计</h3><p>论文是结构化的数据，人和 AI 读同一份；内置 MCP，Agent 可以直接调用你的文献库。</p></div></div>
   <h2 class="ak">/ 斜杠科研系列</h2>
-  <div class="aprod"><div class="on"><b>Library</b><i>内测中</i><p>文献管理与沉浸式阅读：导入、阅读、翻译、批注、语料、检索。</p></div><div><b>Studio</b><i>开发中</i><p>科研构思与可视化工作流编排：从文献到假设，从假设到实验设计。</p></div><div><b>Bot</b><i>开发中</i><p>个人科研助手与任务自动化：盯文献、跑流程、写草稿，都基于你自己的库。</p></div></div>
+  <div class="aprod"><div class="on"><b>Library</b><i>内测中</i><p>是一款面向 AI 时代科研人员的文献阅读与管理工具。基于文献内容结构化，实现逐句翻译与解读、动态悬浮批注、写作语料积累、笔记演示等实用功能。</p></div><div><b>Studio</b><i>开发中</i><p class="atags"><span>科研构思</span><span>可视化工作流</span><span>假设推演</span><span>实验设计</span><span>……</span></p></div><div><b>Bot</b><i>开发中</i><p class="atags"><span>个人科研助理</span><span>实验提醒</span><span>文献追踪</span><span>任务自动化</span><span>……</span></p></div></div>
   <h2 class="ak">/ 做这件事的人</h2>
   <div class="aperson">
     <img src="/img/about/yibo.webp?v=37de90af" alt="义博Bioinfo" width="480" height="480" loading="lazy" decoding="async">
