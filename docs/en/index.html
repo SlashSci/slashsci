@@ -49,8 +49,11 @@ html[data-mode=dark] .brand img,html[data-mode=dark] body>footer .big img{filter
 section[id]{scroll-margin-top:64px}
 .label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
 .label b{color:var(--accent);font-weight:500}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .4s cubic-bezier(0,0,.2,1),transform .4s cubic-bezier(0,0,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* scroll reveal: fade and rise once, 400ms. An animation, not a transition, so an element's own transitions (hover
+   colours) cannot cancel it; "backwards" holds the start state through the stagger delay and leaves nothing behind */
+.rv:not(.in){opacity:0}
+.rv.in{animation:rv .4s cubic-bezier(0,0,.2,1) backwards}
+@keyframes rv{from{opacity:0;transform:translateY(16px)}}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:color-mix(in srgb,var(--chrome) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:var(--line)}
@@ -753,10 +756,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 
 <section class="demo" id="demo">
   <div class="wrap" style="text-align:center"><div class="label rv" style="justify-content:center"><b>/</b> Live demo</div><h2 class="rv d1">Try it now</h2><p class="sub rv d2"><span class="wd">The window runs the real Library. It demonstrates itself first; move your mouse and it hands over to you.</span><span class="nw">This is Library's real reading view. Open this page on a computer to try it hands-on in the demo window.</span></p></div>
-  <div class="pills"><span id="pill-note">Live notes, stacking as you read</span><span id="pill-tr">Immersive translation on hover</span></div>
-  <picture class="mshot"><source media="(min-width:981px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/img/app-m-en/.jpg" alt="Library's reading view: immersive mode, margin notes and paper details" width="1200" height="750" loading="lazy" decoding="async"></picture>
-  <div class="frame" id="frame"><iframe id="appframe" title="SlashSci Library demo" data-src="/app/?lang=en&tour=1#bunne-2024-build-697e,vaswani-2017-attention-c68d"></iframe></div>
-  <div class="refs"><span class="rk">Papers in the demo</span>
+  <div class="pills rv"><span id="pill-note">Live notes, stacking as you read</span><span id="pill-tr">Immersive translation on hover</span></div>
+  <picture class="mshot rv"><source media="(min-width:981px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/img/app-m-en/.jpg" alt="Library's reading view: immersive mode, margin notes and paper details" width="1200" height="750" loading="lazy" decoding="async"></picture>
+  <div class="frame rv" id="frame"><iframe id="appframe" title="SlashSci Library demo" data-src="/app/?lang=en&tour=1#bunne-2024-build-697e,vaswani-2017-attention-c68d"></iframe></div>
+  <div class="refs rv"><span class="rk">Papers in the demo</span>
     <ol>
       <li>Bunne C, Roohani Y, Rosen Y, et al. How to build the virtual cell with artificial intelligence: priorities and opportunities. <i>Cell</i>. 2024;187(25):7045–7063. <a href="https://doi.org/10.1016/j.cell.2024.11.015" target="_blank" rel="noopener">doi:10.1016/j.cell.2024.11.015</a></li>
       <li>Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need. In: <i>Advances in Neural Information Processing Systems 30 (NeurIPS 2017)</i>. Long Beach, CA; 2017. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arXiv:1706.03762</a></li>
@@ -1215,7 +1218,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   // ---- scroll reveal: 15% in view, fade and rise over 400ms, siblings 80ms apart, once
   document.querySelectorAll(".rv").forEach(function(el){
     var sib = [].filter.call(el.parentNode.children, function(c){ return c.classList.contains("rv"); });
-    el.style.transitionDelay = sib.indexOf(el) * 80 + "ms";
+    el.style.animationDelay = Math.min(3, sib.indexOf(el)) * 80 + "ms";
   });
 
   var FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;

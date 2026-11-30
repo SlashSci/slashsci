@@ -49,8 +49,11 @@ html[data-mode=dark] .brand img,html[data-mode=dark] body>footer .big img{filter
 section[id]{scroll-margin-top:64px}
 .label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
 .label b{color:var(--accent);font-weight:500}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .4s cubic-bezier(0,0,.2,1),transform .4s cubic-bezier(0,0,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* scroll reveal: fade and rise once, 400ms. An animation, not a transition, so an element's own transitions (hover
+   colours) cannot cancel it; "backwards" holds the start state through the stagger delay and leaves nothing behind */
+.rv:not(.in){opacity:0}
+.rv.in{animation:rv .4s cubic-bezier(0,0,.2,1) backwards}
+@keyframes rv{from{opacity:0;transform:translateY(16px)}}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:color-mix(in srgb,var(--chrome) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:var(--line)}
@@ -645,34 +648,34 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 
 <main>
 <section class="rel"><div class="wrap">
-  <div class="label"><b>/</b> 版本记录</div>
-  <h1>版本记录</h1>
-  <p class="sub">SlashSci Library 的每一个版本：更新了什么，以及对应的安装包。</p>
-  <div class="rlatest"><span class="k">/ 最新版本 · <em>v0.1.4</em> · 2026-11-29</span>
+  <div class="label rv"><b>/</b> 版本记录</div>
+  <h1 class="rv">版本记录</h1>
+  <p class="sub rv">SlashSci Library 的每一个版本：更新了什么，以及对应的安装包。</p>
+  <div class="rlatest rv"><span class="k">/ 最新版本 · <em>v0.1.4</em> · 2026-11-29</span>
     <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<small>Apple 芯片 · macOS 13 及以上 · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<small>64 位 · Windows 10 / 11 · 151 MB</small></a></div>
     <p>正在进行阿尔法内测，填写简短问卷即可申请内测码： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测 →</a><br>安装步骤和第一次打开时的系统提示，见 <a href="/#download">下载与安装 →</a> Intel 芯片的 Mac 暂不支持。<br>安装包存放在 GitHub，国内下载较慢时，可以在内测群里获取。</p></div>
   <div class="rlist">
-    <article class="ritem" id="v0.1.4">
+    <article class="ritem rv" id="v0.1.4">
       <div class="rmeta"><b>0.1.4</b><time datetime="2026-11-29T15:25:58Z">2026-11-29</time><i>最新</i></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.4 内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。这一版新增了「智能分类」，修复了对照原文 PDF 时正文被挤窄的问题，标签页也更好用了。</p><div class="rchg"><h4>新增</h4><ul><li><b>智能分类</b>：在文献库左栏「分类」下方。保存一组条件，符合条件的文献会自动归进来；加星、改阅读状态、导入新文献后，内容会自动更新。<ul><li>可用的条件：关键词（标题、作者、摘要）、年份、阅读状态、重点、标签、期刊名称、中科院分区、JCR 分区、所在分类（含子分类）、加入时间。</li><li>可以选「全部条件」或「任一条件」，编辑时会实时显示符合条件的篇数。</li><li>在「重点」「未读」、某个标签或分类下，或者搜索之后，点列表底部的「存为智能分类」，就能把当前的筛选直接存下来。</li><li>双击或按 F2 编辑条件；右键可以批量操作其中的文献，或删除这个智能分类（只删条件，不删文献）。</li></ul></li></ul><h4>修复</h4><ul><li>打开「对照原文 PDF」后，左侧正文会被挤成很窄的一条，几乎一词一行。现在正文始终保持可读的宽度：先缩小右侧留给沉浸翻译卡片的空白，空间还不够时，页边的批注栏会自动收起（批注仍可在右侧栏「批注」里查看）。</li></ul><h4>改动</h4><ul><li><b>标签页</b>：打开的文献多了也不再换行。标签缩到最小宽度后可以横向滚动（触控板左右滑，或用鼠标滚轮），当前文献的标签会自动滚到可见处。标签放不下时，标签栏右端会出现「数字 ⌄」按钮，列出全部打开的文献，可以从这里切换或关闭。鼠标悬停在标签上会显示完整标题。</li><li>内测码的绑定页和提示文字更新了措辞。</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<span>SlashSci-0.1.4-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<span>SlashSci-0.1.4-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
-    <article class="ritem" id="v0.1.3">
+    <article class="ritem rv" id="v0.1.3">
       <div class="rmeta"><b>0.1.3</b><time datetime="2026-11-28T14:58:32Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.3 内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。从这一版起，内测期间需要绑定内测码才能使用。</p><div class="rchg"><h4>改动</h4><ul><li><b>内测期间需要绑定内测码才能使用</b>：第一次打开软件会显示绑定页。填写收到内测码的邮箱，粘贴以 <code>SLASHSCI-</code> 开头的内测码，点「绑定」即可进入。<ul><li>只需绑定一次。绑定在本机完成，不需要联网。</li><li>内测码只对对应的邮箱有效。</li></ul></li><li>在「设置 → 关于 → 内测资格」解除绑定后，会回到绑定页。</li></ul><h4>新增</h4><ul><li>绑定页下方有「还没有内测码？3分钟申请内测」，点一下直接打开申请问卷。通过审核后，内测码会发到你申请时填写的邮箱。</li><li>「设置 → 关于 → 内测资格」里会显示你的成员编号和内测码的发放日期。</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-arm64.dmg">macOS<span>SlashSci-0.1.3-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-x64.exe">Windows<span>SlashSci-0.1.3-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
-    <article class="ritem" id="v0.1.2">
+    <article class="ritem rv" id="v0.1.2">
       <div class="rmeta"><b>0.1.2</b><time datetime="2026-11-28T13:47:26Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.2 内测版。这一版加入了阿尔法内测资格。</p><div class="rchg"><h4>新增</h4><ul><li><b>内测资格</b>：在「设置 → 关于」填入邮箱和内测码即可绑定，本机验证，不联网。成员信息只存在本机，不进备份。</li><li><b>反馈</b>：发送反馈时可附带内测成员编号。</li></ul></div>
         <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
     </article>
-    <article class="ritem" id="v0.1.1">
+    <article class="ritem rv" id="v0.1.1">
       <div class="rmeta"><b>0.1.1</b><time datetime="2026-11-27T21:18:42Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.1 内测版。这一版修复了 Mac 上「已损坏，无法打开」的问题，并新增了「反馈」。</p><div class="rchg"><h4>新增</h4><ul><li><b>反馈</b>：左侧栏新增「反馈」按钮。黄色三角报错气泡和界面崩溃卡片里也有「反馈」，会自动带上当时的报错。</li></ul><h4>修复</h4><ul><li>Mac 下载后提示「SlashSci.app 已损坏，无法打开」的问题已修复。</li><li>桌面版演示笔记时，右侧大纲顶部的按钮点不动；图片查看器、对话框和右键菜单的顶部也有同样的问题。现已修复。</li></ul><h4>改动</h4><ul><li>演示时的浮动大纲：点击标题跳转后，鼠标移开约半秒才收起。</li></ul></div>
         <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
     </article>
-    <article class="ritem" id="v0.1.0">
+    <article class="ritem rv" id="v0.1.0">
       <div class="rmeta"><b>0.1.0</b><time datetime="2026-11-25T15:09:56Z">2026-11-25</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 首个内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。</p>
         <p class="rgone">从 0.1.3 起，SlashSci Library 进入阿尔法内测：填写一份简短的问卷，就能申请内测码。欢迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请加入</a>，并下载<a href="#v0.1.4">最新版本</a>。早期版本的安装包已不再提供。</p><div class="rassets"></div></div>
@@ -687,6 +690,12 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 <script>
 (function(){
   var ROOT = document.documentElement, hd = document.getElementById("hd"), mnav = document.getElementById("mnav");
+  // scroll reveal, as on the home page: 15% in view, siblings 80ms apart (at most 3 steps), once
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(el){
+    var sib = [].filter.call(el.parentNode.children, function(c){ return c.classList.contains("rv"); });
+    el.style.animationDelay = Math.min(3, sib.indexOf(el)) * 80 + "ms"; io.observe(el);
+  });
   var K = "slashsci-site-lang";
   document.querySelectorAll("a[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem(K, a.dataset.lang); } catch(e){} }); });
   var solid = function(){ hd.classList.toggle("solid", scrollY > 40 || mnav.classList.contains("open")); };

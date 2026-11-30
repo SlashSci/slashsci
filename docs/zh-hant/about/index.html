@@ -49,8 +49,11 @@ html[data-mode=dark] .brand img,html[data-mode=dark] body>footer .big img{filter
 section[id]{scroll-margin-top:64px}
 .label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
 .label b{color:var(--accent);font-weight:500}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .4s cubic-bezier(0,0,.2,1),transform .4s cubic-bezier(0,0,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* scroll reveal: fade and rise once, 400ms. An animation, not a transition, so an element's own transitions (hover
+   colours) cannot cancel it; "backwards" holds the start state through the stagger delay and leaves nothing behind */
+.rv:not(.in){opacity:0}
+.rv.in{animation:rv .4s cubic-bezier(0,0,.2,1) backwards}
+@keyframes rv{from{opacity:0;transform:translateY(16px)}}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:color-mix(in srgb,var(--chrome) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:var(--line)}
@@ -645,22 +648,22 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 
 <main>
 <section class="about"><div class="wrap">
-  <div class="label"><b>/</b> 關於</div>
-  <h1>斜槓科研</h1>
-  <p class="sub">斜槓科研（SlashSci）是一個獨立開發的科研工具系列：從讀文獻開始，一步步走到做課題。第一個產品 Library 正在阿爾法內測。</p>
-  <h2 class="ak">/ 幾條原則</h2>
-  <div class="aprin"><div><span>01</span><h3>本地優先</h3><p>文獻、批註和筆記都存在你自己的電腦上，以開放格式儲存，隨時可以帶走。</p></div><div><span>02</span><h3>流暢第一</h3><p>好用的工具讓人忘記它的存在。會讓軟體變慢、變重的改動，寧可不做。</p></div><div><span>03</span><h3>為 AI 時代設計</h3><p>論文是結構化的資料，人和 AI 讀同一份；內建 MCP，Agent 可以直接呼叫你的文獻庫。</p></div></div>
-  <h2 class="ak">/ 斜槓科研系列</h2>
-  <div class="aprod"><div class="on"><b>Library</b><i>內測中</i><p>是一款面向 AI 時代科研人員的文獻閱讀與管理工具。基於文獻內容結構化，實現逐句翻譯與解讀、動態懸浮批註、寫作語料積累、筆記演示等實用功能。</p></div><div><b>Studio</b><i>開發中</i><p class="atags"><span>科研構思</span><span>視覺化工作流</span><span>假設推演</span><span>實驗設計</span><span>……</span></p></div><div><b>Bot</b><i>開發中</i><p class="atags"><span>個人科研助理</span><span>實驗提醒</span><span>文獻追蹤</span><span>任務自動化</span><span>……</span></p></div></div>
-  <h2 class="ak">/ 做這件事的人</h2>
-  <div class="aperson">
+  <div class="label rv"><b>/</b> 關於</div>
+  <h1 class="rv">斜槓科研</h1>
+  <p class="sub rv">斜槓科研（SlashSci）是一個獨立開發的科研工具系列：從讀文獻開始，一步步走到做課題。第一個產品 Library 正在阿爾法內測。</p>
+  <h2 class="ak rv">/ 幾條原則</h2>
+  <div class="aprin"><div class="rv"><span>01</span><h3>本地優先</h3><p>文獻、批註和筆記都存在你自己的電腦上，以開放格式儲存，隨時可以帶走。</p></div><div class="rv"><span>02</span><h3>流暢第一</h3><p>好用的工具讓人忘記它的存在。會讓軟體變慢、變重的改動，寧可不做。</p></div><div class="rv"><span>03</span><h3>為 AI 時代設計</h3><p>論文是結構化的資料，人和 AI 讀同一份；內建 MCP，Agent 可以直接呼叫你的文獻庫。</p></div></div>
+  <h2 class="ak rv">/ 斜槓科研系列</h2>
+  <div class="aprod"><div class="rv on"><b>Library</b><i>內測中</i><p>是一款面向 AI 時代科研人員的文獻閱讀與管理工具。基於文獻內容結構化，實現逐句翻譯與解讀、動態懸浮批註、寫作語料積累、筆記演示等實用功能。</p></div><div class="rv"><b>Studio</b><i>開發中</i><p class="atags"><span>科研構思</span><span>視覺化工作流</span><span>假設推演</span><span>實驗設計</span><span>……</span></p></div><div class="rv"><b>Bot</b><i>開發中</i><p class="atags"><span>個人科研助理</span><span>實驗提醒</span><span>文獻追蹤</span><span>任務自動化</span><span>……</span></p></div></div>
+  <h2 class="ak rv">/ 做這件事的人</h2>
+  <div class="aperson rv">
     <img src="/img/about/yibo.webp?v=37de90af" alt="义博Bioinfo" width="480" height="480" loading="lazy" decoding="async">
     <div><h3>义博Bioinfo</h3><p class="tags">奶蛋類素食 30Y+｜獨立開發者｜交叉學科背景</p>
       <p class="asoc"><a href="https://github.com/xybio" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="https://x.com/xybioinfo" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12.2 1.5h2.2L9.6 7l5.7 7.5h-4.4L7.4 9.9l-4 4.6H1.2l5.1-5.9L.9 1.5h4.5l3.1 4.1 3.7-4.1zm-.8 11.7h1.2L4.7 2.7H3.4l8 10.5z"/></svg><span>X</span></a><a href="https://space.bilibili.com/9145594" target="_blank" rel="noopener" aria-label="Bilibili"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.6" y="4" width="12.8" height="9.6" rx="2"/><path d="M5 1.6 7 4M11 1.6 9 4M5.6 7.6v1.4M10.4 7.6v1.4"/></svg><span>Bilibili</span></a><a href="https://www.xiaohongshu.com/user/profile/65e1eb3f000000000b033253" target="_blank" rel="noopener" aria-label="小紅書"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="3"/><path d="M5 5.4h6M5 8h6M5 10.6h3.6"/></svg><span>小紅書</span></a></p><p>專注多組學與 AI 技術在實際臨床中的應用，擅長拆解複雜醫學問題並轉化為資料驅動的解決方案，具備從科研探索到技術落地的完整閉環能力。</p><p>技術之外，我對真實場景中的需求細節和產品體驗高度敏銳——能快速察覺工具的順手之處與設計卡點，習慣切身站在使用者的角度感受互動、精準捕捉隱性需求，致力於打造既嚴謹專業、又真正貼合一線工作流的產品。</p></div>
   </div>
-  <h2 class="ak">/ 聯絡</h2>
-  <p class="acontact">歡迎在內測群裡直接找我，或在 GitHub 上提交問題與建議。</p>
-  <p class="alinks"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測 →</a><a class="btn alt" href="/zh-hant/#community">加入交流社群</a><a class="btn alt" href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
+  <h2 class="ak rv">/ 聯絡</h2>
+  <p class="acontact rv">歡迎在內測群裡直接找我，或在 GitHub 上提交問題與建議。</p>
+  <p class="alinks rv"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測 →</a><a class="btn alt" href="/zh-hant/#community">加入交流社群</a><a class="btn alt" href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
 </div></section>
 </main>
 <footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜槓科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>問題回饋</a><a href="/zh-hant/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本記錄</a><a href="/zh-hant/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>關於</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
@@ -670,6 +673,12 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 <script>
 (function(){
   var ROOT = document.documentElement, hd = document.getElementById("hd"), mnav = document.getElementById("mnav");
+  // scroll reveal, as on the home page: 15% in view, siblings 80ms apart (at most 3 steps), once
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(el){
+    var sib = [].filter.call(el.parentNode.children, function(c){ return c.classList.contains("rv"); });
+    el.style.animationDelay = Math.min(3, sib.indexOf(el)) * 80 + "ms"; io.observe(el);
+  });
   var K = "slashsci-site-lang";
   document.querySelectorAll("a[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem(K, a.dataset.lang); } catch(e){} }); });
   var solid = function(){ hd.classList.toggle("solid", scrollY > 40 || mnav.classList.contains("open")); };
