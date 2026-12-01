@@ -368,7 +368,7 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 .os b{font-size:28px;font-weight:600;letter-spacing:-.02em}
 .os small{font-size:13px;color:var(--ink3)}
 .os .file{font:12px/1 var(--mono);color:var(--ink2);margin-top:12px}
-a.os{color:inherit}a.os:hover{background:var(--card2)}
+a.os{color:inherit}
 .os.soon>*{opacity:.5}
 /* cards are frosted white: translucent, so the background shows softly through. --card for cards, --card2 for the notice,
    --card3 for the community cards (lighter still). Highlights (hover, the header, the active pill) are the data band's
@@ -381,10 +381,10 @@ html[data-mode=dark]{--chrome:#0d171a}
 /* a highlight is a tinted panel set in from the edge of its button or card. The inset is the same on all four sides and
    is 2% of the element's shorter side (1-4px), set by script on hover (--hli). It fades in and out; nothing moves */
 @property --hla{syntax:"<color>";inherits:false;initial-value:transparent}
-:is(.pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn){--hla:transparent;
+:is(.pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn,a.os){--hla:transparent;
 background-image:linear-gradient(var(--hla),var(--hla));background-repeat:no-repeat;background-position:center;
 background-size:calc(100% - 2 * var(--hli,1px)) calc(100% - 2 * var(--hli,1px));transition:--hla .18s ease,color .15s,border-color .15s}
-:is(.pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn):hover,.langsel.open .lbtn{--hla:var(--hl)}
+:is(.pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn,a.os):hover,.langsel.open .lbtn{--hla:var(--hl)}
 html[data-mode=dark]{--card:rgba(16,36,42,.58);--card2:rgba(16,36,42,.72);--card3:rgba(16,36,42,.38)}
 .notice,.cc,.os{-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .notice{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2)}
@@ -432,8 +432,13 @@ body>footer a svg{width:14px;height:14px;flex:none}
 .cdot{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1000;opacity:0;transition:opacity .15s;will-change:transform}
 .cdot.vis{opacity:1}.cdot.away{opacity:0}
 /* the cursor is the brand's slash: a thick accent bar leaning like "/", centred on the pointer */
-.cdot::before{content:"";position:absolute;left:-1.5px;top:-9px;width:3px;height:18px;background:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 85%,transparent);transform:rotate(22deg);transition:transform .18s var(--ease),opacity .18s}
-.cdot.ring::before{transform:rotate(22deg) scaleY(1.6);opacity:.45}
+/* the cursor: a slash that morphs into a round dot (translucent inside, a fine accent ring) over anything clickable.
+   One fixed 0-size box holds it, so resizing the pseudo-element lays out nothing else */
+.cdot::before{content:"";position:absolute;left:0;top:0;width:3px;height:18px;border-radius:1px;background:var(--accent);
+  box-shadow:inset 0 0 0 0 var(--accent),0 0 0 1px color-mix(in srgb,var(--paper) 85%,transparent);transform:translate(-50%,-50%) rotate(22deg);
+  transition:width .22s var(--ease),height .22s var(--ease),border-radius .22s var(--ease),background-color .22s,box-shadow .22s}
+.cdot.ring::before{width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);
+  box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 1px color-mix(in srgb,var(--paper) 50%,transparent)}
 /* the system cursor is hidden everywhere the dot is drawn (overriding every element's own cursor) */
 html.has-cur,html.has-cur *{cursor:none!important}
 html.has-cur iframe{cursor:auto!important}
@@ -890,7 +895,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   document.querySelectorAll("a[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem(K, a.dataset.lang); } catch(e){} }); });
   // ---- highlight inset: 2% of the shorter side, 1-4px, the same on all four sides
   document.addEventListener("pointerover", function(e){
-    var el = e.target.closest && e.target.closest(".pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn"); if (!el || el._hli) return;
+    var el = e.target.closest && e.target.closest(".pi,.btn.alt,.langsel .lbtn,.modebtn,.langsel .menu a,.strip>div,.gbtn,a.os"); if (!el || el._hli) return;
     el._hli = 1; var r = el.getBoundingClientRect(); el.style.setProperty("--hli", Math.max(1, Math.min(4, Math.round(Math.min(r.width, r.height) * .02))) + "px");
   }, {passive:true});
   // ---- header dropdowns: open on hover or click; leaving closes after a grace period, so the pointer can cross to the menu ----
