@@ -621,6 +621,21 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rgone{margin-top:18px;font-size:14px;line-height:1.7;color:var(--ink3)}
 .rgone a{color:var(--accent)}
 .rassets:empty{display:none}
+.rshare{display:flex;width:fit-content;align-items:center;gap:7px;margin-top:14px;height:32px;padding:0 12px;border:1px solid var(--line2);background:none;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s}
+.rshare:hover{color:var(--ink);border-color:var(--ink)}
+.rshare svg{width:14px;height:14px}
+.rpop{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:24px;background:rgba(6,20,24,.6);opacity:0;transition:opacity .18s ease}
+.rpop[hidden]{display:none}
+.rpop.open{opacity:1}
+.rpop-in{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(8px);transition:transform .18s var(--ease)}
+.rpop.open .rpop-in{transform:none}
+.rpop img{display:block;width:auto;height:auto;max-width:min(480px,calc(100vw - 48px));max-height:calc(100svh - 150px);background:#f2f5f3;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);-webkit-touch-callout:default}
+.rpop-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rpop-act .btn{height:40px;font-size:13.5px}
+.rpop-act .btn.alt{background:var(--chrome)}
+.rpop-tip{font-size:12px;color:#cfdedb}
+@media (hover:hover){.rpop-tip{display:none}}
+@media (max-width:760px){.rshare{margin-top:0}}
 .rassets{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .rassets a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:1px solid var(--line2);text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .15s}
 .rassets a:hover{border-color:var(--ink)}
@@ -661,7 +676,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <div><div class="intro"><p class="nm">/ SlashSci Library</p><p class="ld">為 AI 時代重構的文獻管理</p>
       <ul><li><b>塊級解構</b><span>告別 PDF，文獻即結構化資料</span></li><li><b>沉浸譯讀</b><span>逐句翻譯，浮動錨定批註</span></li><li><b>本地優先</b><span>全部資料存於本機</span></li><li><b>Agent 就緒</b><span>內建 MCP，模型直接呼叫</span></li></ul></div>
       <div class="cta"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測</a><a class="btn alt" href="#demo">在瀏覽器裡試試</a></div></div>
-    <p class="side">SlashSci Library · 內測版 0.1<br>macOS（Apple 晶片）· Windows 64 位</p>
+    <p class="side">SlashSci Library · 內測版 0.1.5<br>macOS（Apple 晶片）· Windows 64 位</p>
   </div>
 </section>
 
@@ -797,10 +812,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h2 class="rv d1">下載與安裝</h2>
   <div class="notice rv"><div><span class="k">/ 阿爾法內測 · 歡迎申請</span><p>SlashSci Library 正在進行小範圍阿爾法內測，macOS（Apple 晶片）與 Windows（64 位）安裝包均可直接下載。填寫一份簡短的問卷（約 3 分鐘）即可申請內測碼，審核通過後會發到你的信箱，在軟體裡綁定後就能開始使用。</p></div><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測 →</a></div>
   <div class="box">
-    <a class="os rv" href="/zh-hant/releases/"><b>macOS</b><small>Apple 晶片 · macOS 13 及以上</small><span class="file">前往下載 →</span></a>
-    <a class="os rv d1" href="/zh-hant/releases/"><b>Windows</b><small>64 位 · Windows 10 及以上</small><span class="file">前往下載 →</span></a>
+    <a class="os rv" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg"><b>macOS</b><small>Apple 晶片 · macOS 13 及以上</small><span class="file">v0.1.5 · 152 MB · 下載 →</span></a>
+    <a class="os rv d1" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe"><b>Windows</b><small>64 位 · Windows 10 及以上</small><span class="file">v0.1.5 · 151 MB · 下載 →</span></a>
   </div>
-  <a class="rall rv d2" href="/zh-hant/releases/">全部版本與更新說明 →</a>
+  <a class="rall rv d2" href="/zh-hant/releases/#v0.1.5">最新版本 v0.1.5 · 2026-12-01 · 更新說明與全部版本 →</a>
   <p class="how rv d2">安裝說明（內測版）</p>
   <ol class="steps rv d2">
     <li><b>Mac</b>：開啟 .dmg，把 SlashSci 拖進「應用程式」。第一次開啟如提示「無法驗證開發者」，到「系統設定 → 隱私與安全性」點「仍要開啟」；如提示「已損壞，無法開啟」，在「終端機」執行 <code>xattr -cr /Applications/SlashSci.app</code> 後再開啟。</li>

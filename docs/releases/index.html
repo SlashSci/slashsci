@@ -621,6 +621,21 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rgone{margin-top:18px;font-size:14px;line-height:1.7;color:var(--ink3)}
 .rgone a{color:var(--accent)}
 .rassets:empty{display:none}
+.rshare{display:flex;width:fit-content;align-items:center;gap:7px;margin-top:14px;height:32px;padding:0 12px;border:1px solid var(--line2);background:none;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s}
+.rshare:hover{color:var(--ink);border-color:var(--ink)}
+.rshare svg{width:14px;height:14px}
+.rpop{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:24px;background:rgba(6,20,24,.6);opacity:0;transition:opacity .18s ease}
+.rpop[hidden]{display:none}
+.rpop.open{opacity:1}
+.rpop-in{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(8px);transition:transform .18s var(--ease)}
+.rpop.open .rpop-in{transform:none}
+.rpop img{display:block;width:auto;height:auto;max-width:min(480px,calc(100vw - 48px));max-height:calc(100svh - 150px);background:#f2f5f3;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);-webkit-touch-callout:default}
+.rpop-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rpop-act .btn{height:40px;font-size:13.5px}
+.rpop-act .btn.alt{background:var(--chrome)}
+.rpop-tip{font-size:12px;color:#cfdedb}
+@media (hover:hover){.rpop-tip{display:none}}
+@media (max-width:760px){.rshare{margin-top:0}}
 .rassets{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .rassets a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:1px solid var(--line2);text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .15s}
 .rassets a:hover{border-color:var(--ink)}
@@ -661,7 +676,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <p>正在进行阿尔法内测，填写简短问卷即可申请内测码： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测 →</a><br>安装步骤和第一次打开时的系统提示，见 <a href="/#download">下载与安装 →</a> Intel 芯片的 Mac 暂不支持。<br>安装包存放在 GitHub，国内下载较慢时，可以在内测群里获取。</p></div>
   <div class="rlist">
     <article class="ritem rv" id="v0.1.5">
-      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>最新</i></div>
+      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>最新</i><button type="button" class="rshare" data-poster="/img/posters/v0.1.5-zh.jpg?v=e675a652" data-name="SlashSci-v0.1.5.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>分享海报</button></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.5 内测版，支持 macOS（Apple 芯片）和 Windows（64 位）。这一版重做了笔记：表格、图片、引用的中英切换；更新也方便了很多，以后的新版本可以在后台下载好，点一下重启就装上。</p><div class="rchg"><h4>新增</h4><ul><li><b>笔记里的表格</b>：光标不在表格里时，显示成真正的表格；点哪一格，就在哪一格编辑。<ul><li>在表格里按回车：各列自动补空格对齐，并在下面加一行；在空的最后一行按回车，结束表格。</li><li>只写了表头一行就按回车，会自动补上分隔行。Tab / Shift+Tab 在单元格之间跳。</li><li>工具栏的「表格」按钮插入一个三列的空表格。</li></ul></li><li><b>笔记里的图片</b>：截图后直接粘贴，或把图片拖进笔记，也可以点工具栏的「图片」按钮选择。图片保存在这篇文献自己的文件夹里，导出文献库时一起带走。支持 PNG、JPEG、GIF、WebP。</li><li><b>笔记引用的中英切换</b>：鼠标停在笔记里的引用上，浮窗里可以在「EN / 中」之间切换；笔记页右侧「引用」一栏也可以切换。选一次，所有笔记都按这个语言显示。</li><li><b>翻译只做一次</b>：同一段文字，无论在笔记引用、划词翻译还是批注里翻译过，都会存下来，下次在任何地方遇到都直接显示，不再等待。笔记页「引用」一栏的右键菜单里可以「重新翻译」，新译文会替换旧的。</li><li><b>更新提醒</b>：有新版本时弹窗显示更新内容，可以选「更新」「稍后」或「不再提醒」。选了「稍后」，左下角「设置」图标上会出现一个小圆点。</li><li><b>后台下载，一键更新</b>：新版本的安装包会在后台下载好（断点续传，下载完会校验文件完整），之后点「立即重启并更新」即可装上。可以在「设置 → 关于 → 更新方式」里改成「仅提醒」。这项从 0.1.5 开始生效，所以这次从旧版本升级仍需手动下载安装。</li></ul><h4>改动</h4><ul><li><b>笔记工具栏</b>：按钮换成统一风格的图标，按用途分组。</li><li><b>右侧栏的笔记</b>：左右边距变窄，正文能用的宽度更多；侧栏拖得很窄时，笔记不再被挤成很短的行，而是可以左右滚动。</li><li><b>设置 → 关于</b>：新增「更新方式」和「更新内容」；点 logo 打开官网，点版本号打开版本记录，右上角是 GitHub 链接。</li></ul><h4>修复</h4><ul><li>双击放大图片时，Mac 窗口左上角的红黄绿按钮会挡住图片顶栏的标题；Windows 上右上角的系统按钮会挡住关闭按钮。现在顶栏会给它们留出位置。</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<span>SlashSci-0.1.5-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<span>SlashSci-0.1.5-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
@@ -692,6 +707,9 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     </article>
   </div>
 </div></section>
+<div class="rpop" id="rpop" hidden><div class="rpop-in"><img alt="SlashSci Library 更新海报" width="1080" height="1440">
+  <div class="rpop-act"><a class="btn" data-save download>保存海报</a><button type="button" class="btn alt" data-send data-done="已复制链接">分享</button><button type="button" class="btn alt" data-close>关闭</button></div>
+  <p class="rpop-tip">手机上也可以长按图片保存</p></div></div>
 </main>
 <footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜杠科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>问题反馈</a><a href="/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本记录</a><a href="/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>关于</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
 <button type="button" class="totop" id="totop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
@@ -741,6 +759,28 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse" && e.pointerType !== "pen") return; cdot.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; cdot.classList.add("vis"); }, {passive:true});
     document.addEventListener("pointerover", function(e){ cdot.classList.toggle("ring", !!(e.target.closest && e.target.closest(HOT))); }, {passive:true});
     document.addEventListener("mouseout", function(e){ if (!e.relatedTarget) cdot.classList.remove("vis"); });
+  }
+  // the share poster: opens in a viewer; the image loads only then. Share sends the image where the system allows it,
+  // otherwise the link to this release; failing that, the link is copied
+  var pop = document.getElementById("rpop");
+  if (pop) {
+    var pimg = pop.querySelector("img"), psave = pop.querySelector("[data-save]"), psend = pop.querySelector("[data-send]"), purl = "", pname = "";
+    var pclose = function(){ pop.classList.remove("open"); setTimeout(function(){ pop.hidden = true; }, 180); };
+    document.querySelectorAll(".rshare").forEach(function(b){ b.addEventListener("click", function(){
+      purl = b.dataset.poster; pname = b.dataset.name; pimg.src = purl; psave.href = purl; psave.download = pname;
+      pop.hidden = false; requestAnimationFrame(function(){ pop.classList.add("open"); });
+    }); });
+    pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest("[data-close]")) pclose(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !pop.hidden) pclose(); });
+    psend.addEventListener("click", function(){
+      var link = location.href.split("#")[0] + "#" + pname.replace(/^SlashSci-|.jpg$/g, "");
+      var copy = function(){ (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ var t = psend.textContent; psend.textContent = psend.dataset.done; setTimeout(function(){ psend.textContent = t; }, 1600); }, function(){}); };
+      if (!navigator.share) return copy();
+      fetch(purl).then(function(r){ return r.blob(); }).then(function(bl){
+        var f = new File([bl], pname, { type: "image/jpeg" });
+        return navigator.canShare && navigator.canShare({ files: [f] }) ? navigator.share({ files: [f], title: document.title, url: link }) : navigator.share({ title: document.title, url: link });
+      }).catch(function(e){ if (!e || e.name !== "AbortError") copy(); });
+    });
   }
   var totop = document.getElementById("totop");
   var topState = function(){ totop.classList.toggle("show", scrollY > innerHeight); };

@@ -621,6 +621,21 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rgone{margin-top:18px;font-size:14px;line-height:1.7;color:var(--ink3)}
 .rgone a{color:var(--accent)}
 .rassets:empty{display:none}
+.rshare{display:flex;width:fit-content;align-items:center;gap:7px;margin-top:14px;height:32px;padding:0 12px;border:1px solid var(--line2);background:none;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer;transition:color .15s,border-color .15s}
+.rshare:hover{color:var(--ink);border-color:var(--ink)}
+.rshare svg{width:14px;height:14px}
+.rpop{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:24px;background:rgba(6,20,24,.6);opacity:0;transition:opacity .18s ease}
+.rpop[hidden]{display:none}
+.rpop.open{opacity:1}
+.rpop-in{display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(8px);transition:transform .18s var(--ease)}
+.rpop.open .rpop-in{transform:none}
+.rpop img{display:block;width:auto;height:auto;max-width:min(480px,calc(100vw - 48px));max-height:calc(100svh - 150px);background:#f2f5f3;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);-webkit-touch-callout:default}
+.rpop-act{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rpop-act .btn{height:40px;font-size:13.5px}
+.rpop-act .btn.alt{background:var(--chrome)}
+.rpop-tip{font-size:12px;color:#cfdedb}
+@media (hover:hover){.rpop-tip{display:none}}
+@media (max-width:760px){.rshare{margin-top:0}}
 .rassets{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .rassets a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:1px solid var(--line2);text-decoration:none;font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .15s}
 .rassets a:hover{border-color:var(--ink)}
@@ -661,7 +676,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <p>Alpha beta: request a beta code with a short questionnaire — <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">apply for the beta →</a><br>For installation steps and the first-launch system prompts, see <a href="/en/#download">Download and install →</a> Intel Macs are not supported yet.<br>The installers are hosted on GitHub; if the download is slow, ask in the beta group.</p></div>
   <div class="rlist">
     <article class="ritem rv" id="v0.1.5">
-      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>Latest</i></div>
+      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>Latest</i><button type="button" class="rshare" data-poster="/img/posters/v0.1.5-en.jpg?v=204238d1" data-name="SlashSci-v0.1.5.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>Share poster</button></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.5 beta, for macOS (Apple silicon) and Windows (64-bit). This release rebuilds notes, with tables, images and citations you can switch between English and Chinese. Updating also gets much easier: from now on, new versions download in the background and install with one click and a restart.</p><div class="rchg"><h4>New</h4><ul><li><b>Tables in notes</b>: when the cursor is outside a table, it shows as a real table; click a cell to edit it right there.<ul><li>Press Enter in a table to line up the columns and add a row below; press Enter on an empty last row to leave the table.</li><li>Press Enter after typing just the header row and the separator row is added for you. Tab / Shift+Tab move between cells.</li><li>The "Table" button in the toolbar inserts an empty three-column table.</li></ul></li><li><b>Images in notes</b>: paste a screenshot, drag an image into the note, or choose one with the "Image" button in the toolbar. Images are stored in the paper's own folder and are included when you export your library. PNG, JPEG, GIF and WebP are supported.</li><li><b>Citations in English or Chinese</b>: hover over a citation in a note and switch between "EN / 中" in the popup; the "Citations" tab on the right of the notes page has the same switch. Your choice applies to every note.</li><li><b>Translate once</b>: text translated anywhere (a citation in a note, a selection while reading, a highlight) is kept, and shows instantly the next time it comes up, wherever that is. In the "Citations" tab of the notes page, right-click to "Translate again"; the new translation replaces the old one.</li><li><b>Update notices</b>: when a new version is out, a dialog shows what changed, with "Update", "Later" or "Don't remind me". After "Later", a small dot appears on the Settings icon at the bottom left.</li><li><b>Background download, one-click update</b>: new installers download in the background (resuming if interrupted, and checked once complete); then click "Restart and update" to install. To be notified only, change it under Settings → About → Updates. This starts with 0.1.5, so updating from an earlier version still means downloading and installing by hand this time.</li></ul><h4>Changed</h4><ul><li><b>Note toolbar</b>: the buttons are now icons in one consistent style, grouped by purpose.</li><li><b>Notes in the right sidebar</b>: narrower side margins leave more room for text. When the sidebar is very narrow, the note scrolls sideways instead of wrapping into very short lines.</li><li><b>Settings → About</b>: a new "Updates" setting and a "What's new" section. Click the logo to open the website, the version number to see the release history, and the GitHub icon at the top right.</li></ul><h4>Fixed</h4><ul><li>When an image was opened full window by double-clicking, the red, yellow and green window buttons on Mac covered the title in the viewer's top bar, and on Windows the system buttons at the top right covered the close button. The top bar now leaves room for them.</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<span>SlashSci-0.1.5-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<span>SlashSci-0.1.5-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
@@ -692,6 +707,9 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     </article>
   </div>
 </div></section>
+<div class="rpop" id="rpop" hidden><div class="rpop-in"><img alt="SlashSci Library release poster" width="1080" height="1440">
+  <div class="rpop-act"><a class="btn" data-save download>Save poster</a><button type="button" class="btn alt" data-send data-done="Link copied">Share</button><button type="button" class="btn alt" data-close>Close</button></div>
+  <p class="rpop-tip">On a phone, press and hold the image to save it</p></div></div>
 </main>
 <footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Feedback</a><a href="/en/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>Releases</a><a href="/en/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>About</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
 <button type="button" class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
@@ -741,6 +759,28 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse" && e.pointerType !== "pen") return; cdot.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; cdot.classList.add("vis"); }, {passive:true});
     document.addEventListener("pointerover", function(e){ cdot.classList.toggle("ring", !!(e.target.closest && e.target.closest(HOT))); }, {passive:true});
     document.addEventListener("mouseout", function(e){ if (!e.relatedTarget) cdot.classList.remove("vis"); });
+  }
+  // the share poster: opens in a viewer; the image loads only then. Share sends the image where the system allows it,
+  // otherwise the link to this release; failing that, the link is copied
+  var pop = document.getElementById("rpop");
+  if (pop) {
+    var pimg = pop.querySelector("img"), psave = pop.querySelector("[data-save]"), psend = pop.querySelector("[data-send]"), purl = "", pname = "";
+    var pclose = function(){ pop.classList.remove("open"); setTimeout(function(){ pop.hidden = true; }, 180); };
+    document.querySelectorAll(".rshare").forEach(function(b){ b.addEventListener("click", function(){
+      purl = b.dataset.poster; pname = b.dataset.name; pimg.src = purl; psave.href = purl; psave.download = pname;
+      pop.hidden = false; requestAnimationFrame(function(){ pop.classList.add("open"); });
+    }); });
+    pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest("[data-close]")) pclose(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !pop.hidden) pclose(); });
+    psend.addEventListener("click", function(){
+      var link = location.href.split("#")[0] + "#" + pname.replace(/^SlashSci-|.jpg$/g, "");
+      var copy = function(){ (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ var t = psend.textContent; psend.textContent = psend.dataset.done; setTimeout(function(){ psend.textContent = t; }, 1600); }, function(){}); };
+      if (!navigator.share) return copy();
+      fetch(purl).then(function(r){ return r.blob(); }).then(function(bl){
+        var f = new File([bl], pname, { type: "image/jpeg" });
+        return navigator.canShare && navigator.canShare({ files: [f] }) ? navigator.share({ files: [f], title: document.title, url: link }) : navigator.share({ title: document.title, url: link });
+      }).catch(function(e){ if (!e || e.name !== "AbortError") copy(); });
+    });
   }
   var totop = document.getElementById("totop");
   var topState = function(){ totop.classList.toggle("show", scrollY > innerHeight); };
