@@ -15,7 +15,8 @@
 // Day or night before the first paint: a saved choice wins, otherwise local time (the browser's time zone), day = 07:00–19:00.
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
-  d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto; })();
+  d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
+  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -46,7 +47,7 @@ html[data-mode=dark] body::after{background-image:linear-gradient(rgba(142,197,2
 img{display:block;max-width:100%}
 html[data-mode=dark] .brand img,html[data-mode=dark] body>footer .big img{filter:invert(1)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-section[id]{scroll-margin-top:64px}
+section[id]{scroll-margin-top:calc(64px + var(--bh))}
 .label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
 .label b{color:var(--accent);font-weight:500}
 /* scroll reveal: fade and rise once, 400ms. An animation, not a transition, so an element's own transitions (hover
@@ -55,6 +56,19 @@ section[id]{scroll-margin-top:64px}
 .rv.in{animation:rv .4s cubic-bezier(0,0,.2,1) backwards}
 @keyframes rv{from{opacity:0;transform:translateY(16px)}}
 /* header */
+/* the notice bar (.topbar; .hero .bar is a different thing): first row of the fixed header (--bh is its height, 0 once closed) */
+:root{--bh:36px}html.nobar{--bh:0px}html.nobar .topbar{display:none}
+.topbar{height:36px;background:var(--accent);color:var(--paper);font-size:13px}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:36px}
+.topbar b{font-weight:300;opacity:.7}
+.topbar p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .bs{display:none}
+.topbar a{margin-left:14px;color:var(--paper);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.topbar a:hover{opacity:.85}
+.topbar button{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-right:-6px;background:none;border:0;color:var(--paper);opacity:.75;cursor:pointer;transition:opacity .15s}
+.topbar button:hover{opacity:1}.topbar svg{width:14px;height:14px}
+@media (max-width:760px){.topbar .bl{display:none}.topbar .bs{display:inline}.topbar a{margin-left:10px}}
+.ch .rec{margin-left:auto;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--bc);border:1px solid currentColor;padding:4px 6px}
 header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:color-mix(in srgb,var(--chrome) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:var(--line)}
 header .wrap{display:flex;align-items:center;height:64px}
@@ -139,7 +153,7 @@ html[lang=en] .hero .ttl{font-size:clamp(44px,9vw,136px);letter-spacing:-.045em}
 /* light ink in difference mode: dark over a light face, light over a dark face, in either mode, so no word can vanish */
 .hero .ttl .a,.hero .ttl .b{position:absolute;color:var(--ink);opacity:0;transform:translateY(24px);animation:rise 1s .3s var(--ease) forwards}
 .face.zh .ttl .a,.face.zh .ttl .b{color:var(--deep-ink)}
-.hero .ttl .a{left:5vw;top:9vh}
+.hero .ttl .a{left:5vw;top:calc(9vh + var(--bh))}
 .hero .ttl .b{right:5vw;bottom:20vh;animation-delay:.5s}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero .bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5vw 36px;gap:24px;pointer-events:none}
@@ -462,7 +476,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .mbtn i{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .18s var(--ease)}
 .mnav.open .mbtn i:first-child{transform:translateY(3.25px) rotate(45deg)}
 .mnav.open .mbtn i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-.msheet{position:fixed;left:0;right:0;top:64px;max-height:calc(100svh - 64px);overflow:auto;overscroll-behavior:contain;padding:4px 24px 28px;background:var(--chrome);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+.msheet{position:fixed;left:0;right:0;top:calc(64px + var(--bh));max-height:calc(100svh - 64px - var(--bh));overflow:auto;overscroll-behavior:contain;padding:4px 24px 28px;background:var(--chrome);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
   opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s linear .18s}
 .mnav.open .msheet{opacity:1;visibility:visible;transform:none;transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s}
 .msheet a{display:flex;align-items:center;justify-content:space-between;height:54px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;font-weight:500}
@@ -489,7 +503,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   .face{padding:142px 20px calc(var(--barh,190px) + 104px)}
   .face p{font-size:18px;line-height:1.55}
   .hero .ttl{font-size:60px}
-  .hero .ttl .a{left:20px;top:82px}
+  .hero .ttl .a{left:20px;top:calc(82px + var(--bh))}
   .hero .ttl .b{right:20px;bottom:calc(var(--barh,190px) + 18px)}
   .hero .bar{padding:0 20px 24px}
   .intro .ld{font-size:16px}
@@ -546,7 +560,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   .totop{right:16px;bottom:16px}
 }
 /* about page */
-.about{padding:140px 0 100px}
+.about{padding:calc(140px + var(--bh)) 0 100px}
 .about h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .about .sub{font:400 20px/1.6 var(--serif);color:var(--ink);max-width:720px}
 .about .ak{margin:72px 0 24px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -588,7 +602,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 /* release page */
 .rall{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .15s}
 .rall:hover{border-color:var(--accent)}
-.rel{padding:140px 0 100px}
+.rel{padding:calc(140px + var(--bh)) 0 100px}
 .rel h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .rel .sub{font-size:17px;color:var(--ink2);max-width:640px}
 .rlatest{margin-top:40px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
@@ -600,7 +614,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rlatest p{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
 .rlatest p a{color:var(--accent);text-decoration:none}
 .rlist{margin-top:56px;border-top:1px solid var(--line)}
-.ritem{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.ritem{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(80px + var(--bh))}
 .rmeta b{display:block;font:600 30px/1 var(--sans);letter-spacing:-.03em}
 .rmeta time{display:block;margin-top:10px;font:12px/1 var(--mono);color:var(--ink3)}
 .rmeta i{display:inline-block;margin-top:12px;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--accent);color:var(--accent);letter-spacing:.06em}
@@ -648,7 +662,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">阿爾法內測已滿員，感謝關注。下一階段開放時，候補名單裡的朋友優先受邀</span><span class="bs">阿爾法內測已滿員</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></p><button type="button" id="barx" aria-label="關閉" title="關閉"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/zh-hant/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品</button>
     <div class="pop"><div class="ph">斜槓科研系列</div>
@@ -657,7 +671,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="pi"><span class="dot"></span><b>Bot</b><i>開發中</i><p>個人科研助手與任務自動化</p></div>
       <a class="pabout" href="/zh-hant/about/">關於斜槓科研 →</a>
     </div></div>
-  <nav class="nav"><a href="/zh-hant/#faces">功能</a><a href="/zh-hant/#demo">演示</a><a href="/zh-hant/#download">下載</a><a href="/zh-hant/#community">交流</a><a href="/zh-hant/releases/" aria-current="page">進展</a><a href="/zh-hant/about/">關於</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測</a>
+  <nav class="nav"><a href="/zh-hant/#faces">功能</a><a href="/zh-hant/#demo">演示</a><a href="/zh-hant/#download">下載</a><a href="/zh-hant/#community">交流</a><a href="/zh-hant/releases/" aria-current="page">進展</a><a href="/zh-hant/about/">關於</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="語言 / Language" title="語言 / Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a hreflang="zh-Hans" data-lang="zh" href="/releases/">简体中文</a><a class="on" hreflang="zh-Hant" data-lang="zh-hant" href="/zh-hant/releases/">繁體中文</a><a hreflang="en" data-lang="en" href="/en/releases/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="切換日間 / 夜間" title="切換日間 / 夜間"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
@@ -665,6 +679,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/zh-hant/#faces">功能</a><a href="/zh-hant/#demo">演示</a><a href="/zh-hant/#download">下載</a><a href="/zh-hant/#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/about/">關於</a>
         <div class="ph">斜槓科研系列</div><div class="mp on"><b>Library</b><i>內測中</i></div><div class="mp"><b>Studio</b><i>開發中</i></div><div class="mp"><b>Bot</b><i>開發中</i></div></div></div></nav>
 </div></header>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
 <section class="rel"><div class="wrap">
@@ -673,10 +688,10 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <p class="sub rv">SlashSci Library 的每一個版本：更新了什麼，以及對應的安裝包。</p>
   <div class="rlatest rv"><span class="k">/ 最新版本 · <em>v0.1.5</em> · 2026-12-01</span>
     <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<small>Apple 晶片 · macOS 13 及以上 · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<small>64 位 · Windows 10 / 11 · 151 MB</small></a></div>
-    <p>正在進行阿爾法內測，填寫簡短問卷即可申請內測碼： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請內測 →</a><br>安裝步驟和第一次開啟時的系統提示，見 <a href="/zh-hant/#download">下載與安裝 →</a> Intel 晶片的 Mac 暫不支援。<br>安裝包存放在 GitHub，國內下載較慢時，可以在內測群裡獲取。</p></div>
+    <p>阿爾法內測名額已滿，填寫簡短問卷即可加入候補： <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a><br>安裝步驟和第一次開啟時的系統提示，見 <a href="/zh-hant/#download">下載與安裝 →</a> Intel 晶片的 Mac 暫不支援。<br>安裝包存放在 GitHub，國內下載較慢時，可以在內測群裡獲取。</p></div>
   <div class="rlist">
     <article class="ritem rv" id="v0.1.5">
-      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>最新</i><button type="button" class="rshare" data-poster="/img/posters/v0.1.5-zh-hant.jpg?v=cdf19fb1" data-name="SlashSci-v0.1.5.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>分享海報</button></div>
+      <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>最新</i><button type="button" class="rshare" data-poster="/img/posters/v0.1.5-zh-hant.jpg?v=614e5eef" data-name="SlashSci-v0.1.5.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>分享海報</button></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.5 內測版，支援 macOS（Apple 晶片）和 Windows（64 位）。這一版重做了筆記：表格、圖片、引用的中英切換；更新也方便了很多，以後的新版本可以在後臺下載好，點一下重啟就裝上。</p><div class="rchg"><h4>新增</h4><ul><li><b>筆記裡的表格</b>：游標不在表格裡時，顯示成真正的表格；點哪一格，就在哪一格編輯。<ul><li>在表格裡按回車：各列自動補空格對齊，並在下面加一行；在空的最後一行按回車，結束表格。</li><li>只寫了表頭一行就按回車，會自動補上分隔行。Tab / Shift+Tab 在單元格之間跳。</li><li>工具欄的「表格」按鈕插入一個三列的空表格。</li></ul></li><li><b>筆記裡的圖片</b>：截圖後直接貼上，或把圖片拖進筆記，也可以點工具欄的「圖片」按鈕選擇。圖片儲存在這篇文獻自己的資料夾裡，匯出文獻庫時一起帶走。支援 PNG、JPEG、GIF、WebP。</li><li><b>筆記引用的中英切換</b>：滑鼠停在筆記裡的引用上，浮窗裡可以在「EN / 中」之間切換；筆記頁右側「引用」一欄也可以切換。選一次，所有筆記都按這個語言顯示。</li><li><b>翻譯只做一次</b>：同一段文字，無論在筆記引用、劃詞翻譯還是批註裡翻譯過，都會存下來，下次在任何地方遇到都直接顯示，不再等待。筆記頁「引用」一欄的右鍵選單裡可以「重新翻譯」，新譯文會替換舊的。</li><li><b>更新提醒</b>：有新版本時彈窗顯示更新內容，可以選「更新」「稍後」或「不再提醒」。選了「稍後」，左下角「設定」圖示上會出現一個小圓點。</li><li><b>後臺下載，一鍵更新</b>：新版本的安裝包會在後臺下載好（斷點續傳，下載完會校驗檔案完整），之後點「立即重啟並更新」即可裝上。可以在「設定 → 關於 → 更新方式」裡改成「僅提醒」。這項從 0.1.5 開始生效，所以這次從舊版本升級仍需手動下載安裝。</li></ul><h4>改動</h4><ul><li><b>筆記工具欄</b>：按鈕換成統一風格的圖示，按用途分組。</li><li><b>右側欄的筆記</b>：左右邊距變窄，正文能用的寬度更多；側欄拖得很窄時，筆記不再被擠成很短的行，而是可以左右滾動。</li><li><b>設定 → 關於</b>：新增「更新方式」和「更新內容」；點 logo 開啟官網，點版本號開啟版本記錄，右上角是 GitHub 連結。</li></ul><h4>修復</h4><ul><li>雙擊放大圖片時，Mac 視窗左上角的紅黃綠按鈕會擋住圖片頂欄的標題；Windows 上右上角的系統按鈕會擋住關閉按鈕。現在頂欄會給它們留出位置。</li></ul></div>
         <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<span>SlashSci-0.1.5-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<span>SlashSci-0.1.5-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
@@ -693,17 +708,17 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <article class="ritem rv" id="v0.1.2">
       <div class="rmeta"><b>0.1.2</b><time datetime="2026-11-28T13:47:26Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.2 內測版。這一版加入了阿爾法內測資格。</p><div class="rchg"><h4>新增</h4><ul><li><b>內測資格</b>：在「設定 → 關於」填入信箱和內測碼即可綁定，本機驗證，不聯網。成員資訊只存在本機，不進備份。</li><li><b>回饋</b>：傳送回饋時可附帶內測成員編號。</li></ul></div>
-        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測：填寫一份簡短的問卷，就能申請內測碼。歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請加入</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測。目前阿爾法名額已滿，歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補名單</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
     </article>
     <article class="ritem rv" id="v0.1.1">
       <div class="rmeta"><b>0.1.1</b><time datetime="2026-11-27T21:18:42Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.1 內測版。這一版修復了 Mac 上「已損壞，無法開啟」的問題，並新增了「回饋」。</p><div class="rchg"><h4>新增</h4><ul><li><b>回饋</b>：左側欄新增「回饋」按鈕。黃色三角報錯氣泡和介面崩潰卡片裡也有「回饋」，會自動帶上當時的報錯。</li></ul><h4>修復</h4><ul><li>Mac 下載後提示「SlashSci.app 已損壞，無法開啟」的問題已修復。</li><li>桌面版演示筆記時，右側大綱頂部的按鈕點不動；圖片檢視器、對話框和右鍵選單的頂部也有同樣的問題。現已修復。</li></ul><h4>改動</h4><ul><li>演示時的浮動大綱：點選標題跳轉後，滑鼠移開約半秒才收起。</li></ul></div>
-        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測：填寫一份簡短的問卷，就能申請內測碼。歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請加入</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測。目前阿爾法名額已滿，歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補名單</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
     </article>
     <article class="ritem rv" id="v0.1.0">
       <div class="rmeta"><b>0.1.0</b><time datetime="2026-11-25T15:09:56Z">2026-11-25</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 首個內測版，支援 macOS（Apple 晶片）和 Windows（64 位）。</p>
-        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測：填寫一份簡短的問卷，就能申請內測碼。歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申請加入</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
+        <p class="rgone">從 0.1.3 起，SlashSci Library 進入阿爾法內測。目前阿爾法名額已滿，歡迎<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補名單</a>，並下載<a href="#v0.1.5">最新版本</a>。早期版本的安裝包已不再提供。</p><div class="rassets"></div></div>
     </article>
   </div>
 </div></section>

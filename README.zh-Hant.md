@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>申請內測</b></a> ·
+<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>加入候補</b></a> ·
 <a href="https://slashsci.com/zh-hant/"><b>官網</b></a> ·
 <a href="https://slashsci.com/zh-hant/#demo"><b>線上試用</b></a> ·
 <a href="#下載與安裝"><b>下載</b></a> ·
@@ -28,7 +28,7 @@
 </p>
 
 > [!NOTE]
-> **阿爾法內測 · 歡迎申請**：SlashSci Library 正在進行小範圍阿爾法內測，macOS（Apple 晶片）與 Windows（64 位）安裝包均可直接下載。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，審核通過後會發到你的信箱，在軟體裡綁定後就能開始使用。
+> **阿爾法內測 · 名額已滿**：SlashSci Library 的阿爾法內測名額已滿，感謝大家的關注。安裝包仍可直接下載，內測期間綁定內測碼後使用。[填寫一份簡短的問卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）加入候補名單，下一階段開放時，候補名單裡的朋友優先受邀。
 
 ## 核心能力
 
@@ -110,7 +110,7 @@ index.sqlite            可重建
 | **macOS** | Apple 晶片 · macOS 13 及以上 | 內測中 · [下載最新版](../../releases/latest) |
 | **Windows** | 64 位 · Windows 10 及以上 | 內測中 · [下載最新版](../../releases/latest) |
 
-安裝包可以直接在 [Releases](../../releases/latest) 下載。[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可申請內測碼，審核通過後會發到你的信箱，在軟體裡綁定後就能開始使用。
+安裝包可以直接在 [Releases](../../releases/latest) 下載。內測期間綁定內測碼後使用。阿爾法內測名額已滿，[填寫一份簡短的問卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（約 3 分鐘）即可加入候補名單，下一階段開放時優先受邀。
 
 **安裝說明（內測版）**
 
@@ -151,21 +151,21 @@ index.sqlite            可重建
 
 ## 交流社群
 
-**加入內測，一起打磨 Library**。第一時間獲取新版本，直接向開發者回饋問題與建議。
+**加入內測群，一起打磨 Library**。推薦加入微信群：新版本、問題回覆和使用答疑都會先在這裡發，回饋最及時。還沒有內測碼，也歡迎先進群看看。
 
 <table>
 <tr>
+<td align="center" width="33%">
+<img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
+<b>微信</b><br>
+<sub>用微信掃碼加入內測群，回饋和答疑最及時</sub><br>
+&nbsp;
+</td>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
 <sub>掃碼或透過連結加入 Discord 社群</sub><br>
 <a href="https://discord.com/invite/ewNMAHvWsp">加入 Discord →</a>
-</td>
-<td align="center" width="33%">
-<img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
-<b>微信</b><br>
-<sub>用微信掃碼加入內測群</sub><br>
-&nbsp;
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="小紅書"><br>

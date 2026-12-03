@@ -15,7 +15,8 @@
 // Day or night before the first paint: a saved choice wins, otherwise local time (the browser's time zone), day = 07:00–19:00.
 (function(){ var d = document.documentElement, h = new Date().getHours(), auto = h >= 7 && h < 19 ? "light" : "dark", m;
   try { m = localStorage.getItem("slashsci-site-mode"); } catch (e) {}
-  d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto; })();
+  d.dataset.auto = auto; d.dataset.mode = m === "light" || m === "dark" ? m : auto;
+  try { if (localStorage.getItem("slashsci-bar") === "alpha-full") d.classList.add("nobar"); } catch (e) {} })();
 </script>
 <style>
 @font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(/fonts/Geist-Variable.woff2) format("woff2")}
@@ -46,7 +47,7 @@ html[data-mode=dark] body::after{background-image:linear-gradient(rgba(142,197,2
 img{display:block;max-width:100%}
 html[data-mode=dark] .brand img,html[data-mode=dark] body>footer .big img{filter:invert(1)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-section[id]{scroll-margin-top:64px}
+section[id]{scroll-margin-top:calc(64px + var(--bh))}
 .label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:10px}
 .label b{color:var(--accent);font-weight:500}
 /* scroll reveal: fade and rise once, 400ms. An animation, not a transition, so an element's own transitions (hover
@@ -55,6 +56,19 @@ section[id]{scroll-margin-top:64px}
 .rv.in{animation:rv .4s cubic-bezier(0,0,.2,1) backwards}
 @keyframes rv{from{opacity:0;transform:translateY(16px)}}
 /* header */
+/* the notice bar (.topbar; .hero .bar is a different thing): first row of the fixed header (--bh is its height, 0 once closed) */
+:root{--bh:36px}html.nobar{--bh:0px}html.nobar .topbar{display:none}
+.topbar{height:36px;background:var(--accent);color:var(--paper);font-size:13px}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:36px}
+.topbar b{font-weight:300;opacity:.7}
+.topbar p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .bs{display:none}
+.topbar a{margin-left:14px;color:var(--paper);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.topbar a:hover{opacity:.85}
+.topbar button{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-right:-6px;background:none;border:0;color:var(--paper);opacity:.75;cursor:pointer;transition:opacity .15s}
+.topbar button:hover{opacity:1}.topbar svg{width:14px;height:14px}
+@media (max-width:760px){.topbar .bl{display:none}.topbar .bs{display:inline}.topbar a{margin-left:10px}}
+.ch .rec{margin-left:auto;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--bc);border:1px solid currentColor;padding:4px 6px}
 header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:color-mix(in srgb,var(--chrome) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:var(--line)}
 header .wrap{display:flex;align-items:center;height:64px}
@@ -139,7 +153,7 @@ html[lang=en] .hero .ttl{font-size:clamp(44px,9vw,136px);letter-spacing:-.045em}
 /* light ink in difference mode: dark over a light face, light over a dark face, in either mode, so no word can vanish */
 .hero .ttl .a,.hero .ttl .b{position:absolute;color:var(--ink);opacity:0;transform:translateY(24px);animation:rise 1s .3s var(--ease) forwards}
 .face.zh .ttl .a,.face.zh .ttl .b{color:var(--deep-ink)}
-.hero .ttl .a{left:5vw;top:9vh}
+.hero .ttl .a{left:5vw;top:calc(9vh + var(--bh))}
 .hero .ttl .b{right:5vw;bottom:20vh;animation-delay:.5s}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero .bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 5vw 36px;gap:24px;pointer-events:none}
@@ -462,7 +476,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .mbtn i{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .18s var(--ease)}
 .mnav.open .mbtn i:first-child{transform:translateY(3.25px) rotate(45deg)}
 .mnav.open .mbtn i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-.msheet{position:fixed;left:0;right:0;top:64px;max-height:calc(100svh - 64px);overflow:auto;overscroll-behavior:contain;padding:4px 24px 28px;background:var(--chrome);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
+.msheet{position:fixed;left:0;right:0;top:calc(64px + var(--bh));max-height:calc(100svh - 64px - var(--bh));overflow:auto;overscroll-behavior:contain;padding:4px 24px 28px;background:var(--chrome);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);
   opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s linear .18s}
 .mnav.open .msheet{opacity:1;visibility:visible;transform:none;transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s}
 .msheet a{display:flex;align-items:center;justify-content:space-between;height:54px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;font-weight:500}
@@ -489,7 +503,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   .face{padding:142px 20px calc(var(--barh,190px) + 104px)}
   .face p{font-size:18px;line-height:1.55}
   .hero .ttl{font-size:60px}
-  .hero .ttl .a{left:20px;top:82px}
+  .hero .ttl .a{left:20px;top:calc(82px + var(--bh))}
   .hero .ttl .b{right:20px;bottom:calc(var(--barh,190px) + 18px)}
   .hero .bar{padding:0 20px 24px}
   .intro .ld{font-size:16px}
@@ -546,7 +560,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   .totop{right:16px;bottom:16px}
 }
 /* about page */
-.about{padding:140px 0 100px}
+.about{padding:calc(140px + var(--bh)) 0 100px}
 .about h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .about .sub{font:400 20px/1.6 var(--serif);color:var(--ink);max-width:720px}
 .about .ak{margin:72px 0 24px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -588,7 +602,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 /* release page */
 .rall{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .15s}
 .rall:hover{border-color:var(--accent)}
-.rel{padding:140px 0 100px}
+.rel{padding:calc(140px + var(--bh)) 0 100px}
 .rel h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .rel .sub{font-size:17px;color:var(--ink2);max-width:640px}
 .rlatest{margin-top:40px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
@@ -600,7 +614,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rlatest p{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
 .rlatest p a{color:var(--accent);text-decoration:none}
 .rlist{margin-top:56px;border-top:1px solid var(--line)}
-.ritem{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.ritem{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(80px + var(--bh))}
 .rmeta b{display:block;font:600 30px/1 var(--sans);letter-spacing:-.03em}
 .rmeta time{display:block;margin-top:10px;font:12px/1 var(--mono);color:var(--ink3)}
 .rmeta i{display:inline-block;margin-top:12px;font:500 10.5px/1.7 var(--mono);font-style:normal;padding:0 7px;border:1px solid var(--accent);color:var(--accent);letter-spacing:.06em}
@@ -648,7 +662,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 </style>
 </head>
 <body>
-<header id="hd"><div class="wrap">
+<header id="hd"><div class="topbar" id="topbar"><div class="wrap"><b>/</b><p><span class="bl">阿尔法内测已满员，感谢关注。下一阶段开放时，候补名单里的朋友优先受邀</span><span class="bs">阿尔法内测已满员</span><a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a></p><button type="button" id="barx" aria-label="关闭" title="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div><div class="wrap">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="">SlashSci</a>
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">产品</button>
     <div class="pop"><div class="ph">斜杠科研系列</div>
@@ -657,7 +671,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="pi"><span class="dot"></span><b>Bot</b><i>开发中</i><p>个人科研助手与任务自动化</p></div>
       <a class="pabout" href="/about/">关于斜杠科研 →</a>
     </div></div>
-  <nav class="nav"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">交流</a><a href="/releases/">进展</a><a href="/about/" aria-current="page">关于</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测</a>
+  <nav class="nav"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">交流</a><a href="/releases/">进展</a><a href="/about/" aria-current="page">关于</a><a class="napply" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补</a>
     <div class="langsel dd" id="langsel"><button type="button" class="lbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="语言 / Language" title="语言 / Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.1-2.2 10.5 0 12.6M8 1.7c2.2 2.1 2.2 10.5 0 12.6"/></svg></button>
       <div class="menu"><a class="on" hreflang="zh-Hans" data-lang="zh" href="/about/">简体中文</a><a hreflang="zh-Hant" data-lang="zh-hant" href="/zh-hant/about/">繁體中文</a><a hreflang="en" data-lang="en" href="/en/about/">English</a></div></div>
     <button type="button" class="modebtn" id="modebtn" aria-label="切换日间 / 夜间" title="切换日间 / 夜间"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
@@ -665,6 +679,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
       <div class="msheet"><a href="/#faces">功能</a><a href="/#demo">演示</a><a href="/#download">下载</a><a href="/#community">交流</a><a href="/releases/">进展</a><a href="/about/">关于</a>
         <div class="ph">斜杠科研系列</div><div class="mp on"><b>Library</b><i>内测中</i></div><div class="mp"><b>Studio</b><i>开发中</i></div><div class="mp"><b>Bot</b><i>开发中</i></div></div></div></nav>
 </div></header>
+<script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
 <section class="about"><div class="wrap">
@@ -683,7 +698,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   </div>
   <h2 class="ak rv">/ 联系</h2>
   <p class="acontact rv">欢迎在内测群里直接找我，或在 GitHub 上提交问题与建议。</p>
-  <p class="alinks rv"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">申请内测 →</a><a class="btn alt" href="/#community">加入交流社区</a><a class="btn alt" href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
+  <p class="alinks rv"><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候补 →</a><a class="btn alt" href="/#community">加入交流社区</a><a class="btn alt" href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener">GitHub Issues ↗</a></p>
 </div></section>
 </main>
 <footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜杠科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>问题反馈</a><a href="/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本记录</a><a href="/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>关于</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
