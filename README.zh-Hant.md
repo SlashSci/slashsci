@@ -171,7 +171,7 @@ index.sqlite            可重建
 <img src="docs/img/qr-xhs.png" width="148" alt="小紅書"><br>
 <b>小紅書</b><br>
 <sub>掃碼或透過連結加入小紅書群</sub><br>
-<a href="http://xhslink.com/m/MAL0EEu5FS">加入小紅書群 →</a>
+<a href="http://xhslink.com/m/2ZSiqZNLBDk">加入小紅書群 →</a>
 </td>
 </tr>
 </table>

@@ -171,7 +171,7 @@ Then open it.
 <img src="docs/img/qr-xhs.png" width="148" alt="Xiaohongshu"><br>
 <b>Xiaohongshu</b><br>
 <sub>Scan or follow the link to the Xiaohongshu group</sub><br>
-<a href="http://xhslink.com/m/MAL0EEu5FS">Join the Xiaohongshu group →</a>
+<a href="http://xhslink.com/m/2ZSiqZNLBDk">Join the Xiaohongshu group →</a>
 </td>
 </tr>
 </table>
