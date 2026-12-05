@@ -11,7 +11,7 @@
 Block-level · Immersive · Local-first · Agent-ready</p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci?style=flat-square&label=beta&color=2D5A67"></a>
+<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
 <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple_silicon-2D5A67?style=flat-square&logo=apple&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/Windows-64--bit-2D5A67?style=flat-square&logo=windows&logoColor=white">
 <img alt="MCP" src="https://img.shields.io/badge/MCP-built--in-2D5A67?style=flat-square">
@@ -140,7 +140,7 @@ The beta is not signed yet, and this is the system's standard message for unsign
 Rather not open Terminal yourself? Copy the text below into an AI assistant that can run commands on your computer (such as WorkBuddy, Codex or Claude Code) and let it do the install.
 
 ```text
-Install SlashSci Library (https://github.com/SlashSci/slashsci) for me.
+Install SlashSci Library (https://github.com/SlashSci/slashsci-library) for me.
 Download the installer for my computer from the latest release: the .dmg for a Mac with Apple silicon, the .exe for Windows.
 The beta isn't signed: on Mac, after installing to /Applications, run xattr -cr /Applications/SlashSci.app; on Windows, run Unblock-File on the .exe before installing.
 Then open it.
@@ -181,6 +181,7 @@ Then open it.
 | Product | Status | What it is |
 | --- | --- | --- |
 | **Library** | In beta | Literature management and immersive reading: import, read, translate, annotate, collect, search. |
+| **Queue** | In development | A to-do panel at the edge of the screen: touch the edge and it slides in, to jot down tasks and keep up with the papers you're reading in Library. |
 | **Studio** | In development | Research ideation and visual workflow orchestration: from papers to hypotheses, from hypotheses to experiment design. |
 | **Bot** | In development | A personal research assistant and task automation: watching the literature, running pipelines, drafting, all on your own library. |
 
@@ -190,10 +191,10 @@ Please report problems or ideas in [Issues](../../issues), with the version (Set
 
 ## Star History
 
-<a href="https://star-history.com/#SlashSci/slashsci&Date">
+<a href="https://star-history.com/#SlashSci/slashsci-library&Date">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date&theme=dark">
-<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date">
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date&theme=dark">
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date">
 </picture>
 </a>
 

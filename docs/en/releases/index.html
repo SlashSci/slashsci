@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Releases — SlashSci</title>
-<meta name="description" content="SlashSci Library releases: what changed in each version, and the installers.">
+<title>Roadmap and releases — SlashSci</title>
+<meta name="description" content="SlashSci Library's roadmap and releases: what is being built, what comes next, and what changed in each version.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/img/bg.jpg" as="image" fetchpriority="high">
 <link rel="alternate" hreflang="zh-Hans" href="https://slashsci.com/releases/">
@@ -361,14 +361,14 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 /* series */
 .series{padding:120px 0 100px}
 .series h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
-.strip{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .strip>div{padding:36px 28px 40px;border-right:1px solid var(--line);position:relative;transition:background .25s}
 .strip>div:last-child{border-right:0}
 
 .strip .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.strip h3{margin-top:16px;font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;align-items:baseline;gap:12px}
+.strip h3{margin-top:16px;font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
 .strip h3 i{font-style:normal;font-weight:300;color:var(--accent)}
-.strip .tag{font:500 10.5px/1.7 var(--mono);padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+.strip .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
@@ -605,7 +605,66 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rel{padding:calc(140px + var(--bh)) 0 100px}
 .rel h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .rel .sub{font-size:17px;color:var(--ink2);max-width:640px}
-.rlatest{margin-top:40px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
+/* roadmap */
+.road{margin-top:48px;scroll-margin-top:calc(80px + var(--bh))}
+.rhd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.rhd .k,.rsec{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rhd .upd{font:12px/1 var(--mono);color:var(--ink3)}
+/* stage track: a short "/" between cells; the current stage's fill is a trapezoid slanted like the slash (--sl), replacing the slashes beside it */
+.stages{--sl:28px;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card2);isolation:isolate}
+.stages li{position:relative;padding:18px 20px 18px 34px;display:flex;flex-direction:column;gap:6px;color:var(--ink3)}
+.stages li+li::before{content:"/";position:absolute;left:-6px;top:50%;transform:translateY(-50%);font:200 44px/1 var(--sans);color:var(--line2)}
+.stages .now::before,.stages .now+li::before{display:none}
+.stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
+.stages b{font-size:16px;font-weight:600;color:var(--ink2)}
+.stages .sd{font-size:13px}
+.stages .past b{color:var(--ink3)}
+.stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
+  clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.stages .now:first-child::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.stages .now b{color:var(--paper)}
+.stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
+.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
+.lane{padding:22px 20px 24px;min-width:0}
+.lane+.lane{border-left:1px solid var(--line)}
+.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
+.lane>ul{list-style:none;margin:0;padding:0}
+.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
+.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
+.lane.doing .rdt em{color:var(--accent)}
+.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
+/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
+.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.lane>ul>li.hot+li{border-top:0}
+.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
+.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
+.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.lane.later .rdt b{color:var(--ink2)}
+.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
+.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
+.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
+.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
+/* status squares: done filled, in progress split by a slash, next outline, later dashed */
+.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
+.g.done{background:var(--accent)}
+.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
+.g.later{border-style:dashed;border-color:var(--ink3)}
+.rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+.rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
+@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
+  .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+  .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
+  /* phones: what is being built first */
+  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+.rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
 .rdl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -667,6 +726,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">Products</button>
     <div class="pop"><div class="ph">The SlashSci series</div>
       <div class="pi on"><span class="dot"></span><b>Library</b><i>In beta</i><p>Literature management and immersive reading</p></div>
+      <div class="pi"><span class="dot"></span><b>Queue</b><i>In development</i><p>An easy to-do and task-tracking panel at the screen edge</p></div>
       <div class="pi"><span class="dot"></span><b>Studio</b><i>In development</i><p>Research ideation and visual workflow orchestration</p></div>
       <div class="pi"><span class="dot"></span><b>Bot</b><i>In development</i><p>Personal research assistant and task automation</p></div>
       <a class="pabout" href="/en/about/">About SlashSci →</a>
@@ -677,33 +737,45 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <button type="button" class="modebtn" id="modebtn" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       <div class="msheet"><a href="/en/#faces">Features</a><a href="/en/#demo">Demo</a><a href="/en/#download">Download</a><a href="/en/#community">Community</a><a href="/en/releases/">Updates</a><a href="/en/about/">About</a>
-        <div class="ph">The SlashSci series</div><div class="mp on"><b>Library</b><i>In beta</i></div><div class="mp"><b>Studio</b><i>In development</i></div><div class="mp"><b>Bot</b><i>In development</i></div></div></div></nav>
+        <div class="ph">The SlashSci series</div><div class="mp on"><b>Library</b><i>In beta</i></div><div class="mp"><b>Queue</b><i>In development</i></div><div class="mp"><b>Studio</b><i>In development</i></div><div class="mp"><b>Bot</b><i>In development</i></div></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
 <main>
 <section class="rel"><div class="wrap">
-  <div class="label rv"><b>/</b> Releases</div>
-  <h1 class="rv">Releases</h1>
-  <p class="sub rv">Every version of SlashSci Library: what changed, and the installers to download.</p>
+  <div class="label rv"><b>/</b> Updates</div>
+  <h1 class="rv">Roadmap and releases</h1>
+  <p class="sub rv">What's being built, what comes next, and every version released so far.</p>
+  <div class="road" id="roadmap">
+    <div class="rhd rv"><span class="k">/ Roadmap</span><span class="upd">Updated 2026-12-03</span></div>
+    <ol class="stages rv"><li class="now"><span class="no">01</span><b>Alpha</b><span class="sd">50 people, by invitation</span><em>Now</em></li><li class=""><span class="no">02</span><b>Closed beta</b><span class="sd">Invites from the waitlist, in batches</span></li><li class=""><span class="no">03</span><b>Public beta</b><span class="sd">No beta code needed</span></li><li class=""><span class="no">04</span><b>1.0</b><span class="sd">Long-term support</span></li></ol>
+    <div class="lanes">
+      <section class="lane done rv"><h3><i class="g done"></i>Done<small>6</small></h3><ul><li><div class="rdt"><b>Desktop app</b><em>0.1.0</em></div><p>Installers for macOS (Apple silicon) and Windows</p></li><li><div class="rdt"><b>In-app feedback</b><em>0.1.1</em></div><p>Report an error in one click, with the error attached</p></li><li><div class="rdt"><b>Smart collections</b><em>0.1.4</em></div><p>Save conditions; matching papers are added by themselves</p></li><li><div class="rdt"><b>Tables and images in notes</b><em>0.1.5</em></div><p>Edit tables in place; paste screenshots, drop in images</p></li><li><div class="rdt"><b>Translate once</b><em>0.1.5</em></div><p>Selections, annotations and note citations share one cache</p></li><li><div class="rdt"><b>Background updates</b><em>0.1.5</em></div><p>New versions download in the background; restart to install</p></li></ul></section>
+      <section class="lane doing rv d1"><h3><i class="g doing"></i>In progress<small>3</small></h3><ul><li><div class="rdt"><b>Notes 2.0</b><em>0.1.6</em></div><p>Notes made of blocks that can cite each other across papers</p><ul class="rsteps"><li class="ok">Block-based note files</li><li class="ok">Cross-paper citations and backlinks</li><li class="ok">/ block menu and [[ citation completion</li><li class="ok">Find and replace, folding headings</li><li class="ok">Notes grouped by paper</li><li>Full testing of old-note migration</li></ul></li><li><div class="rdt"><b>Bilingual abstracts</b><em>0.1.6</em></div><p>Two panes, matching sentences highlighted together</p></li><li><div class="rdt"><b>Faster library search</b><em>0.1.6</em></div><p>Even one or two Chinese characters return within 100 ms</p></li></ul></section>
+      <section class="lane next rv d2"><h3><i class="g next"></i>Next<small>5</small></h3><ul><li class="hot"><div class="rdt"><b>Queue</b><em>New product</em></div><p>A new SlashSci product: an easy to-do and task-tracking panel at the screen edge that syncs the papers you're reading with Library</p></li><li><div class="rdt"><b>Several notes per paper</b></div><p>Write and organise more than one note for a paper</p></li><li><div class="rdt"><b>Notes over MCP</b></div><p>Let your AI assistant read and write note blocks</p></li><li><div class="rdt"><b>Paper and notes side by side</b></div><p>Two columns: read on one side, write on the other</p></li><li><div class="rdt"><b>Closed beta</b></div><p>Once crash-level issues are fixed, invites from the waitlist in batches</p></li></ul></section>
+      <section class="lane later rv d3"><h3><i class="g later"></i>Later<small>4</small></h3><ul><li><div class="rdt"><b>Sync across devices</b></div><p>Your own WebDAV storage, end-to-end encrypted</p></li><li><div class="rdt"><b>Official sync service</b></div><p>No storage of your own needed</p></li><li><div class="rdt"><b>Studio</b></div><p>Research ideation and visual workflows</p></li><li><div class="rdt"><b>Bot</b></div><p>Personal research assistant and task automation</p></li></ul></section>
+    </div>
+    <p class="rnote rv">The roadmap changes with your feedback. Tell the developer what you'd like to see, or what should come first, in a <a href="/en/#community">community group</a> or on <a href="https://github.com/SlashSci/slashsci-library/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+  <h2 class="rsec rv" id="releases"><b>/</b> Releases</h2>
   <div class="rlatest rv"><span class="k">/ Latest version · <em>v0.1.5</em> · 2026-12-01</span>
-    <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<small>Apple silicon · macOS 13 or later · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<small>64-bit · Windows 10 / 11 · 151 MB</small></a></div>
+    <div class="rdl"><a class="btn" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<small>Apple silicon · macOS 13 or later · 152 MB</small></a><a class="btn" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<small>64-bit · Windows 10 / 11 · 151 MB</small></a></div>
     <p>The alpha is full; a short questionnaire puts you on the waitlist — <a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">join the waitlist →</a><br>For installation steps and the first-launch system prompts, see <a href="/en/#download">Download and install →</a> Intel Macs are not supported yet.<br>The installers are hosted on GitHub; if the download is slow, ask in the beta group.</p></div>
   <div class="rlist">
     <article class="ritem rv" id="v0.1.5">
       <div class="rmeta"><b>0.1.5</b><time datetime="2026-12-01T15:55:35Z">2026-12-01</time><i>Latest</i><button type="button" class="rshare" data-poster="/img/posters/v0.1.5-en.jpg?v=0dbada29" data-name="SlashSci-v0.1.5.jpg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8"/></svg>Share poster</button></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.5 beta, for macOS (Apple silicon) and Windows (64-bit). This release rebuilds notes, with tables, images and citations you can switch between English and Chinese. Updating also gets much easier: from now on, new versions download in the background and install with one click and a restart.</p><div class="rchg"><h4>New</h4><ul><li><b>Tables in notes</b>: when the cursor is outside a table, it shows as a real table; click a cell to edit it right there.<ul><li>Press Enter in a table to line up the columns and add a row below; press Enter on an empty last row to leave the table.</li><li>Press Enter after typing just the header row and the separator row is added for you. Tab / Shift+Tab move between cells.</li><li>The "Table" button in the toolbar inserts an empty three-column table.</li></ul></li><li><b>Images in notes</b>: paste a screenshot, drag an image into the note, or choose one with the "Image" button in the toolbar. Images are stored in the paper's own folder and are included when you export your library. PNG, JPEG, GIF and WebP are supported.</li><li><b>Citations in English or Chinese</b>: hover over a citation in a note and switch between "EN / 中" in the popup; the "Citations" tab on the right of the notes page has the same switch. Your choice applies to every note.</li><li><b>Translate once</b>: text translated anywhere (a citation in a note, a selection while reading, a highlight) is kept, and shows instantly the next time it comes up, wherever that is. In the "Citations" tab of the notes page, right-click to "Translate again"; the new translation replaces the old one.</li><li><b>Update notices</b>: when a new version is out, a dialog shows what changed, with "Update", "Later" or "Don't remind me". After "Later", a small dot appears on the Settings icon at the bottom left.</li><li><b>Background download, one-click update</b>: new installers download in the background (resuming if interrupted, and checked once complete); then click "Restart and update" to install. To be notified only, change it under Settings → About → Updates. This starts with 0.1.5, so updating from an earlier version still means downloading and installing by hand this time.</li></ul><h4>Changed</h4><ul><li><b>Note toolbar</b>: the buttons are now icons in one consistent style, grouped by purpose.</li><li><b>Notes in the right sidebar</b>: narrower side margins leave more room for text. When the sidebar is very narrow, the note scrolls sideways instead of wrapping into very short lines.</li><li><b>Settings → About</b>: a new "Updates" setting and a "What's new" section. Click the logo to open the website, the version number to see the release history, and the GitHub icon at the top right.</li></ul><h4>Fixed</h4><ul><li>When an image was opened full window by double-clicking, the red, yellow and green window buttons on Mac covered the title in the viewer's top bar, and on Windows the system buttons at the top right covered the close button. The top bar now leaves room for them.</li></ul></div>
-        <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<span>SlashSci-0.1.5-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<span>SlashSci-0.1.5-x64.exe</span><small>151 MB</small></a></div></div>
+        <div class="rassets"><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg">macOS<span>SlashSci-0.1.5-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe">Windows<span>SlashSci-0.1.5-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
     <article class="ritem rv" id="v0.1.4">
       <div class="rmeta"><b>0.1.4</b><time datetime="2026-11-29T15:25:58Z">2026-11-29</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.4 beta, for macOS (Apple silicon) and Windows (64-bit). This release adds smart collections, fixes the main text getting squeezed when the original PDF is open side by side, and makes tabs easier to use.</p><div class="rchg"><h4>New</h4><ul><li><b>Smart collections</b>: below "Collections" in the left column of your library. Save a set of conditions and every paper that matches is added automatically. The list updates by itself when you star a paper, change its reading status or import new papers.<ul><li>Available conditions: keyword (title, authors, abstract), year, reading status, starred, tags, journal name, CAS tier, JCR quartile, collection (including subcollections) and date added.</li><li>Match "all conditions" or "any condition"; while editing, you see the number of matching papers update live.</li><li>Under "Starred", "Unread", a tag or a collection, or after a search, click "Save as smart collection" at the bottom of the list to keep the current filter.</li><li>Double-click or press F2 to edit the conditions. Right-click to act on its papers in bulk, or to delete the smart collection (this removes only the conditions, never the papers).</li></ul></li></ul><h4>Fixed</h4><ul><li>With the original PDF open side by side, the main text on the left could shrink to a narrow strip with about one word per line. The text now always keeps a readable width: the space reserved on the right for immersive translation cards shrinks first, and if that's still not enough, the margin annotations column folds away (your annotations are still under "Annotate" in the right sidebar).</li></ul><h4>Changed</h4><ul><li><b>Tabs</b>: tabs no longer wrap onto a second row. Once they reach their minimum width you can scroll them sideways (swipe left or right on the trackpad, or use the mouse wheel), and the current paper's tab scrolls into view automatically. When not all tabs fit, a "number ⌄" button appears at the right end of the tab bar, listing every open paper so you can switch to or close any of them. Hover over a tab to see its full title.</li><li>Updated wording on the beta code link page and its prompts.</li></ul></div>
-        <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<span>SlashSci-0.1.4-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<span>SlashSci-0.1.4-x64.exe</span><small>151 MB</small></a></div></div>
+        <div class="rassets"><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.4/SlashSci-0.1.4-arm64.dmg">macOS<span>SlashSci-0.1.4-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.4/SlashSci-0.1.4-x64.exe">Windows<span>SlashSci-0.1.4-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
     <article class="ritem rv" id="v0.1.3">
       <div class="rmeta"><b>0.1.3</b><time datetime="2026-11-28T14:58:32Z">2026-11-28</time></div>
       <div class="rbody"><p class="rlead">SlashSci Library 0.1.3 beta, for macOS (Apple silicon) and Windows (64-bit). Starting with this release, the app needs to be linked with a beta code during the beta.</p><div class="rchg"><h4>Changed</h4><ul><li><b>A beta code is required during the beta</b>: the first time you open the app, you'll see the beta code page. Enter the email address your beta code was sent to, paste the code starting with <code>SLASHSCI-</code>, and click "Link" to get in.<ul><li>You only need to link it once. Linking happens on your computer, with no internet needed.</li><li>A code only works with its own email address.</li></ul></li><li>Unlinking in Settings → About → Beta Membership takes you back to the beta code page.</li></ul><h4>New</h4><ul><li>At the bottom of the beta code page, "No beta code yet? Apply for the beta in 3 minutes" opens the application form directly. Once approved, your beta code is sent to the email address you applied with.</li><li>Settings → About → Beta Membership shows your member number and the date your code was issued.</li></ul></div>
-        <div class="rassets"><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-arm64.dmg">macOS<span>SlashSci-0.1.3-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci/releases/download/v0.1.3/SlashSci-0.1.3-x64.exe">Windows<span>SlashSci-0.1.3-x64.exe</span><small>151 MB</small></a></div></div>
+        <div class="rassets"><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.3/SlashSci-0.1.3-arm64.dmg">macOS<span>SlashSci-0.1.3-arm64.dmg</span><small>152 MB</small></a><a href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.3/SlashSci-0.1.3-x64.exe">Windows<span>SlashSci-0.1.3-x64.exe</span><small>151 MB</small></a></div></div>
     </article>
     <article class="ritem rv" id="v0.1.2">
       <div class="rmeta"><b>0.1.2</b><time datetime="2026-11-28T13:47:26Z">2026-11-28</time></div>
@@ -726,7 +798,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <div class="rpop-act"><a class="btn" data-save download>Save poster</a><button type="button" class="btn alt" data-send data-done="Link copied">Share</button><button type="button" class="btn alt" data-close>Close</button></div>
   <p class="rpop-tip">On a phone, press and hold the image to save it</p></div></div>
 </main>
-<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Feedback</a><a href="/en/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>Releases</a><a href="/en/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>About</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
+<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci</span><span><a href="https://github.com/SlashSci/slashsci-library/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Feedback</a><a href="/en/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>Releases</a><a href="/en/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>About</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
 <button type="button" class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="cdot" id="cdot" aria-hidden="true"></div>
 

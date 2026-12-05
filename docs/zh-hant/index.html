@@ -361,14 +361,14 @@ html[data-mode=dark] .frame{background:#0a0a0a}
 /* series */
 .series{padding:120px 0 100px}
 .series h2{font:600 clamp(32px,4vw,52px)/1.1 var(--sans);letter-spacing:-.035em;margin:16px 0 12px}
-.strip{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .strip>div{padding:36px 28px 40px;border-right:1px solid var(--line);position:relative;transition:background .25s}
 .strip>div:last-child{border-right:0}
 
 .strip .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.strip h3{margin-top:16px;font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;align-items:baseline;gap:12px}
+.strip h3{margin-top:16px;font:600 40px/1 var(--sans);letter-spacing:-.04em;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px}
 .strip h3 i{font-style:normal;font-weight:300;color:var(--accent)}
-.strip .tag{font:500 10.5px/1.7 var(--mono);padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
+.strip .tag{white-space:nowrap;font:500 10.5px/1.7 var(--mono);padding:0 7px;border:1px solid var(--line2);color:var(--ink3);letter-spacing:.06em;align-self:center}
 .strip .cur .tag{border-color:var(--accent);color:var(--accent)}
 .strip p{margin-top:14px;font-size:14.5px;color:var(--ink2)}
 .strip .cur::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
@@ -605,7 +605,66 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
 .rel{padding:calc(140px + var(--bh)) 0 100px}
 .rel h1{font:600 clamp(36px,5vw,64px)/1.05 var(--sans);letter-spacing:-.04em;margin:18px 0 12px}
 .rel .sub{font-size:17px;color:var(--ink2);max-width:640px}
-.rlatest{margin-top:40px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
+/* roadmap */
+.road{margin-top:48px;scroll-margin-top:calc(80px + var(--bh))}
+.rhd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.rhd .k,.rsec{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rhd .upd{font:12px/1 var(--mono);color:var(--ink3)}
+/* stage track: a short "/" between cells; the current stage's fill is a trapezoid slanted like the slash (--sl), replacing the slashes beside it */
+.stages{--sl:28px;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card2);isolation:isolate}
+.stages li{position:relative;padding:18px 20px 18px 34px;display:flex;flex-direction:column;gap:6px;color:var(--ink3)}
+.stages li+li::before{content:"/";position:absolute;left:-6px;top:50%;transform:translateY(-50%);font:200 44px/1 var(--sans);color:var(--line2)}
+.stages .now::before,.stages .now+li::before{display:none}
+.stages .no{font:11px/1 var(--mono);letter-spacing:.1em}
+.stages b{font-size:16px;font-weight:600;color:var(--ink2)}
+.stages .sd{font-size:13px}
+.stages .past b{color:var(--ink3)}
+.stages .now{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.stages .now::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(var(--sl) / -2);right:calc(var(--sl) / -2);background:var(--accent);
+  clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.stages .now:first-child::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.stages .now:last-child::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.stages .now b{color:var(--paper)}
+.stages .now em{position:absolute;top:16px;right:16px;font:500 10.5px/1.7 var(--mono);font-style:normal;letter-spacing:.08em;padding:0 7px;border:1px solid currentColor;color:var(--paper)}
+.lanes{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card3)}
+.lane{padding:22px 20px 24px;min-width:0}
+.lane+.lane{border-left:1px solid var(--line)}
+.lane.doing{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.lane h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.lane h3 small{margin-left:auto;font:inherit;color:var(--ink3)}
+.lane>ul{list-style:none;margin:0;padding:0}
+.lane>ul>li{padding:12px 0;border-top:1px solid var(--line)}
+.rdt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rdt b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.rdt em{flex:none;font:11px/1.5 var(--mono);font-style:normal;color:var(--ink3);white-space:nowrap}
+.lane.doing .rdt em{color:var(--accent)}
+.lane li p{margin-top:4px;font-size:13px;line-height:1.55;color:var(--ink3)}
+/* a highlighted item (a new product): accent fill, its top-right corner cut along the slash */
+.lane>ul>li.hot{margin:0 -12px 12px;padding:16px 16px 18px;border-top:0;background:var(--accent);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.lane>ul>li.hot+li{border-top:0}
+.lane li.hot .rdt b{font-size:17px;color:var(--paper)}
+.lane li.hot .rdt em{margin-right:10px;padding:0 6px;border:1px solid currentColor;color:var(--paper)}
+.lane li.hot p{color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.lane.later .rdt b{color:var(--ink2)}
+.rsteps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:5px}
+.rsteps li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink3)}
+.rsteps li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border:1px solid var(--accent)}
+.rsteps li.ok{color:var(--ink2)}.rsteps li.ok::before{background:var(--accent)}
+/* status squares: done filled, in progress split by a slash, next outline, later dashed */
+.g{flex:none;width:11px;height:11px;border:1.5px solid var(--accent);color:var(--accent)}
+.g.done{background:var(--accent)}
+.g.doing{background:linear-gradient(to bottom right,currentColor 50%,transparent 50%)}
+.g.later{border-style:dashed;border-color:var(--ink3)}
+.rnote{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--ink3)}
+.rnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.rsec{margin:72px 0 0;scroll-margin-top:calc(80px + var(--bh))}.rsec b{font-weight:300}
+@media (max-width:980px){.lanes{grid-template-columns:repeat(2,1fr)}.lane:nth-child(3){border-left:0}.lane:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:760px){.stages{grid-template-columns:repeat(2,1fr)}.stages li:nth-child(3)::before{display:none}
+  .stages .now:nth-child(odd)::after{left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+  .stages .now:nth-child(even)::after{right:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}.stages li:nth-child(n+3){border-top:1px solid var(--line)}
+  /* phones: what is being built first */
+  .lanes{grid-template-columns:1fr}.lane{order:2}.lane.doing{order:0}.lane.next{order:1}.lane+.lane,.lane{border-left:0;border-top:1px solid var(--line)}.lane.doing{border-top:0}.rhd{flex-direction:column;gap:8px}}
+.rlatest{margin-top:20px;padding:28px 32px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card2);-webkit-backdrop-filter:var(--card-blur);backdrop-filter:var(--card-blur)}
 .rlatest .k{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .rlatest .k em{font-style:normal;text-transform:none}
 .rdl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -667,6 +726,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <div class="pmenu dd"><button type="button" class="ptrig ddbtn" aria-haspopup="true" aria-expanded="false">產品</button>
     <div class="pop"><div class="ph">斜槓科研系列</div>
       <div class="pi on"><span class="dot"></span><b>Library</b><i>內測中</i><p>文獻管理與沉浸式閱讀</p></div>
+      <div class="pi"><span class="dot"></span><b>Queue</b><i>開發中</i><p>螢幕邊緣的輕鬆待辦與任務跟蹤面板</p></div>
       <div class="pi"><span class="dot"></span><b>Studio</b><i>開發中</i><p>科研構思與視覺化工作流編排</p></div>
       <div class="pi"><span class="dot"></span><b>Bot</b><i>開發中</i><p>個人科研助手與任務自動化</p></div>
       <a class="pabout" href="/zh-hant/about/">關於斜槓科研 →</a>
@@ -677,7 +737,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
     <button type="button" class="modebtn" id="modebtn" aria-label="切換日間 / 夜間" title="切換日間 / 夜間"><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z"/></svg></button>
     <div class="mnav dd" id="mnav"><button type="button" class="mbtn ddbtn" aria-haspopup="true" aria-expanded="false" aria-label="選單"><i></i><i></i></button>
       <div class="msheet"><a href="#faces">功能</a><a href="#demo">演示</a><a href="#download">下載</a><a href="#community">交流</a><a href="/zh-hant/releases/">進展</a><a href="/zh-hant/about/">關於</a>
-        <div class="ph">斜槓科研系列</div><div class="mp on"><b>Library</b><i>內測中</i></div><div class="mp"><b>Studio</b><i>開發中</i></div><div class="mp"><b>Bot</b><i>開發中</i></div></div></div></nav>
+        <div class="ph">斜槓科研系列</div><div class="mp on"><b>Library</b><i>內測中</i></div><div class="mp"><b>Queue</b><i>開發中</i></div><div class="mp"><b>Studio</b><i>開發中</i></div><div class="mp"><b>Bot</b><i>開發中</i></div></div></div></nav>
 </div></header>
 <script>document.getElementById("barx").addEventListener("click", function(){ document.documentElement.classList.add("nobar"); try { localStorage.setItem("slashsci-bar", "alpha-full"); } catch (e) {} });</script>
 
@@ -817,8 +877,9 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h2 class="rv d1">從讀文獻，到做課題</h2>
   <div class="strip">
     <div class="cur rv"><span class="k">Slash / 01</span><h3><i>/</i>Library<span class="tag">內測中</span></h3><p>文獻管理與沉浸式閱讀：匯入、閱讀、翻譯、批註、語料、檢索。</p></div>
-    <div class="rv d1"><span class="k">Slash / 02</span><h3><i>/</i>Studio<span class="tag">開發中</span></h3><p>科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。</p></div>
-    <div class="rv d2"><span class="k">Slash / 03</span><h3><i>/</i>Bot<span class="tag">開發中</span></h3><p>個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。</p></div>
+    <div class="rv d1"><span class="k">Slash / 02</span><h3><i>/</i>Queue<span class="tag">開發中</span></h3><p>螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。</p></div>
+    <div class="rv d2"><span class="k">Slash / 03</span><h3><i>/</i>Studio<span class="tag">開發中</span></h3><p>科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。</p></div>
+    <div class="rv d3"><span class="k">Slash / 04</span><h3><i>/</i>Bot<span class="tag">開發中</span></h3><p>個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。</p></div>
   </div>
 </div></section>
 
@@ -827,8 +888,8 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   <h2 class="rv d1">下載與安裝</h2>
   <div class="notice rv"><div><span class="k">/ 阿爾法內測 · 名額已滿</span><p>SlashSci Library 的阿爾法內測名額已滿，感謝大家的關注。macOS（Apple 晶片）與 Windows（64 位）安裝包仍可直接下載，內測期間綁定內測碼後使用。填寫一份簡短的問卷（約 3 分鐘）加入候補名單，下一階段開放時，候補名單裡的朋友優先受邀。</p></div><a class="btn" href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ" target="_blank" rel="noopener">加入候補 →</a></div>
   <div class="box">
-    <a class="os rv" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg"><b>macOS</b><small>Apple 晶片 · macOS 13 及以上</small><span class="file">v0.1.5 · 152 MB · 下載 →</span></a>
-    <a class="os rv d1" href="https://github.com/SlashSci/slashsci/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe"><b>Windows</b><small>64 位 · Windows 10 及以上</small><span class="file">v0.1.5 · 151 MB · 下載 →</span></a>
+    <a class="os rv" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-arm64.dmg"><b>macOS</b><small>Apple 晶片 · macOS 13 及以上</small><span class="file">v0.1.5 · 152 MB · 下載 →</span></a>
+    <a class="os rv d1" href="https://github.com/SlashSci/slashsci-library/releases/download/v0.1.5/SlashSci-0.1.5-x64.exe"><b>Windows</b><small>64 位 · Windows 10 及以上</small><span class="file">v0.1.5 · 151 MB · 下載 →</span></a>
   </div>
   <a class="rall rv d2" href="/zh-hant/releases/#v0.1.5">最新版本 v0.1.5 · 2026-12-01 · 更新說明與全部版本 →</a>
   <p class="how rv d2">安裝說明（內測版）</p>
@@ -863,7 +924,7 @@ body>footer .copy{flex-basis:100%;margin-top:20px;padding-top:20px;border-top:1p
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜槓科研</span><span><a href="https://github.com/SlashSci/slashsci/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>問題回饋</a><a href="/zh-hant/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本記錄</a><a href="/zh-hant/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>關於</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
+<footer><div class="wrap"><span class="big"><img src="/img/logo.svg" alt="">SlashSci <span style="font-weight:300;color:var(--accent)">/</span> 斜槓科研</span><span><a href="https://github.com/SlashSci/slashsci-library/issues" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>問題回饋</a><a href="/zh-hant/releases/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg>版本記錄</a><a href="/zh-hant/about/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>關於</a></span><p class="copy">© 2026 SlashSci. All rights reserved.</p></div></footer>
 <button type="button" class="totop" id="totop" aria-label="回到頂部" title="回到頂部"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="cdot" id="cdot" aria-hidden="true"></div>
 

@@ -11,7 +11,7 @@
 塊級解構 · 沉浸譯讀 · 本地優先 · Agent 就緒</p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci?style=flat-square&label=beta&color=2D5A67"></a>
+<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
 <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple_silicon-2D5A67?style=flat-square&logo=apple&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/Windows-64--bit-2D5A67?style=flat-square&logo=windows&logoColor=white">
 <img alt="MCP" src="https://img.shields.io/badge/MCP-built--in-2D5A67?style=flat-square">
@@ -140,7 +140,7 @@ index.sqlite            可重建
 不想自己開終端機？把下面這段複製給能在電腦上執行命令的 AI 助手（如 WorkBuddy、Codex、Claude Code），讓它幫你裝好。
 
 ```text
-幫我安裝 SlashSci Library（https://github.com/SlashSci/slashsci）。
+幫我安裝 SlashSci Library（https://github.com/SlashSci/slashsci-library）。
 從最新的 Release 下載對應我電腦的安裝包：Mac（Apple 晶片）用 .dmg，Windows 用 .exe。
 內測版沒有簽名：Mac 上裝到「應用程式」後執行 xattr -cr /Applications/SlashSci.app；Windows 上對 .exe 執行 Unblock-File 後再安裝。
 裝好後幫我開啟它。
@@ -181,6 +181,7 @@ index.sqlite            可重建
 | 產品 | 狀態 | 簡介 |
 | --- | --- | --- |
 | **Library** | 內測中 | 文獻管理與沉浸式閱讀：匯入、閱讀、翻譯、批註、語料、檢索。 |
+| **Queue** | 開發中 | 螢幕邊緣的待辦面板：游標碰到螢幕邊緣就滑出來，隨手記下要做的事，跟進 Library 里正在讀的文獻。 |
 | **Studio** | 開發中 | 科研構思與視覺化工作流編排：從文獻到假設，從假設到實驗設計。 |
 | **Bot** | 開發中 | 個人科研助手與任務自動化：盯文獻、跑流程、寫草稿，都基於你自己的庫。 |
 
@@ -190,10 +191,10 @@ index.sqlite            可重建
 
 ## Star 歷史
 
-<a href="https://star-history.com/#SlashSci/slashsci&Date">
+<a href="https://star-history.com/#SlashSci/slashsci-library&Date">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date&theme=dark">
-<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date">
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date&theme=dark">
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date">
 </picture>
 </a>
 
